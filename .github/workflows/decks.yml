@@ -1,0 +1,50 @@
+name: Workshop decks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.pptx"
+      - "run-of-show.md"
+      - "build/requirements.txt"
+      - "build/sync-notes.py"
+      - "build/test_sync_notes.py"
+      - "build/test_public_content.py"
+      - ".github/workflows/decks.yml"
+  pull_request:
+    paths:
+      - "*.pptx"
+      - "run-of-show.md"
+      - "build/requirements.txt"
+      - "build/sync-notes.py"
+      - "build/test_sync_notes.py"
+      - "build/test_public_content.py"
+      - ".github/workflows/decks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: decks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  decks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: build/requirements.txt
+      - name: Install python-pptx and the other build requirements
+        run: python3 -m pip install -r build/requirements.txt
+      - name: Test the notes sync and the committed decks
+        run: python3 -m unittest discover -s build -p "test_sync_notes.py"
+      - name: Check both decks match run-of-show.md
+        run: python3 build/sync-notes.py --check
+      - name: Check the decks for legacy names and account metadata
+        run: python3 -m unittest discover -s build -p "test_public_content.py"

@@ -1,9 +1,11 @@
 # Rebuilding the decks and the website
 
-The committed decks in the repository root are ready to present. Speaker notes are maintained in [`../run-of-show.md`](../run-of-show.md), not in the build script; see [Speaker notes](#speaker-notes). Rebuild the PowerPoint decks only after changing slide text or artwork in `build-workshop-v2.py`. The [Bento deck](#bento-deck) and the [website](#website) are generated from the PowerPoint decks and the run of show, and need neither the template nor PowerPoint.
+Speaker notes are maintained in [`../run-of-show.md`](../run-of-show.md), not in the build script; see [Speaker notes](#speaker-notes). The [Bento deck](#bento-deck) uses the existing PowerPoint artwork, slide copy in `build-bento.py` and notes from the run of show. It and the [website](#website) can be refreshed independently. Before presenting either PowerPoint deck, compare the visible slides to the current copy and run `python3 build/sync-notes.py --check`; generating Bento does not update PowerPoint.
 
 > [!WARNING]
 > The committed decks include hand edits made after the last build: slide 1 is the title slide from the 2026 GitHub presentation template, and the original title slide is now slide 15, hidden. `build-workshop-v2.py` does not reproduce those edits, so rerunning it overwrites them. After a rebuild, reapply them in PowerPoint, then run `sync-notes.py`.
+
+A deck edited in PowerPoint for the web or co-authored carries `ppt/changesInfos/`, which records the editing account. Remove that part, its entry in `[Content_Types].xml` and its relationship in `ppt/_rels/presentation.xml.rels` before committing. `test_public_content.py` fails while it is present.
 
 ## Speaker notes
 
@@ -30,6 +32,8 @@ python3 -m unittest discover -s build -p 'test_sync_notes.py'
 ```
 
 The Bento deck has the same notes, so run `python3 build/build-bento.py` after `sync-notes.py`.
+
+[`../.github/workflows/decks.yml`](../.github/workflows/decks.yml) installs `requirements.txt` and runs these tests, `sync-notes.py --check` and `test_public_content.py` on pull requests that touch a PowerPoint deck, `run-of-show.md` or the notes scripts, so a deck that has fallen behind the run of show fails the check.
 
 ## Bento deck
 

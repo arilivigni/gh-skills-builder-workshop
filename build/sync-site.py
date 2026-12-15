@@ -40,7 +40,9 @@ PROMPTS = {
     "handoff": (9, 2, "text", "Hand-off Authorization"),
     "handoff-terminal": (9, 3, "bash", "handoff.sh"),
     "prompt-2": (10, 0, "text", "/github-skills-bootstrap"),
-    "gate-2": (10, 1, "text", "I accept this build round"),
+    "bootstrap-create": (10, 1, "text", "Bootstrap 2a:"),
+    "bootstrap-push": (10, 2, "text", "Bootstrap 2b:"),
+    "gate-2": (10, 3, "text", "I accept this build round"),
     "prompt-3": (11, 0, "text", "/github-skills-review"),
     "prompt-3a": (11, 1, "text", "browser canvas"),
     "prompt-3b": (11, 2, "text", "<finding-id>"),
@@ -60,6 +62,7 @@ PLACEHOLDERS = [
     "<finding-id>",
     "<demo-owner>",
     "<approved-name>",
+    "<commit-sha>",
 ]
 
 

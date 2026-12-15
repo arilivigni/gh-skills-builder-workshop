@@ -1,139 +1,151 @@
 1
-00:00:00,000 --> 00:00:02,560
-[Soft instrumental music]
+00:00:00,000 --> 00:00:03,560
+[Upbeat music]
 What if your next onboarding guide
 
 2
-00:00:02,560 --> 00:00:05,840
-became something people could actually
-practise?
+00:00:03,560 --> 00:00:06,680
+gave someone a chance to practise?
 
 3
-00:00:05,840 --> 00:00:08,840
-Turn an idea into a hands-on GitHub
-exercise
+00:00:06,680 --> 00:00:10,320
+Turn an idea into a
+hands-on GitHub exercise
 
 4
-00:00:08,840 --> 00:00:11,920
+00:00:10,320 --> 00:00:15,400
 with GitHub Copilot and the
 gh-skills-builder plugin.
 
 5
-00:00:11,920 --> 00:00:16,320
-For educators, maintainers, enterprises,
-startups, and internal training,
+00:00:15,400 --> 00:00:19,360
+Imagine a new teammate
+joining Tailspin Toys.
 
 6
-00:00:16,320 --> 00:00:20,790
-this workshop puts you in the architect's
-seat. Copilot helps draft the content and
+00:00:19,360 --> 00:00:22,600
+Instead of reading
+a long list of conventions,
 
 7
-00:00:20,790 --> 00:00:24,640
-scaffold the files. You shape the learning
-experience.
+00:00:22,600 --> 00:00:26,720
+they try three small changes
+in a real repository.
 
 8
-00:00:24,640 --> 00:00:29,160
-One orchestrator agent and five reusable
-skills guide the journey.
+00:00:26,720 --> 00:00:29,960
+One agent coordinates five skills.
 
 9
-00:00:29,160 --> 00:00:34,880
-Outline, bootstrap, review, publish, and
-orchestrate the whole loop.
-
-10
-00:00:34,880 --> 00:00:37,760
+00:00:29,960 --> 00:00:33,560
 Install the plugin from the
 awesome-copilot marketplace
 
+10
+00:00:33,560 --> 00:00:36,680
+in the Copilot app or CLI.
+
 11
-00:00:37,760 --> 00:00:42,160
-in the Copilot app or CLI. Start with the
-outcome.
+00:00:36,680 --> 00:00:38,360
+Start with the outline.
 
 12
-00:00:42,160 --> 00:00:47,560
-Define what learners will practise, what
-success looks like, and how to check it.
+00:00:38,360 --> 00:00:41,080
+Answer a few questions
+about your learners.
 
 13
-00:00:47,560 --> 00:00:51,780
-Then turn the approved outline into a
-runnable, issue-driven GitHub
+00:00:41,080 --> 00:00:45,000
+Choose an easy first win,
+decide what counts as success,
 
 14
-00:00:51,780 --> 00:00:54,960
-Skills exercise. The example uses Tailspin
-Toys
+00:00:45,000 --> 00:00:48,440
+and approve the plan
+before creating anything.
 
 15
-00:00:54,960 --> 00:01:00,620
-to teach three practical Copilot habits.
-Clear repository instructions,
+00:00:48,440 --> 00:00:50,760
+Import the starter locally.
 
 16
-00:01:00,620 --> 00:01:05,180
-consistent quality reports, and a
-report-only QA agent.
+00:00:50,760 --> 00:00:54,880
+Bootstrap builds the exercise,
+checks the owner, then asks
 
 17
-00:01:06,280 --> 00:01:11,020
-A small exercise with a concrete purpose,
-checks examine what learners wrote,
+00:00:54,880 --> 00:01:00,040
+before creating a private repository
+and pushing the first revision.
 
 18
-00:01:11,020 --> 00:01:16,800
-not just whether a file exists. Review the
-findings, approve a targeted fix,
+00:01:00,040 --> 00:01:04,680
+Learners add a documentation rule,
+improve quality reports,
 
 19
-00:01:16,800 --> 00:01:21,160
-and review again. Useful feedback helps
-learners understand
+00:01:04,680 --> 00:01:08,640
+and create a report-only QA agent.
 
 20
-00:01:21,160 --> 00:01:25,800
-what to improve. People stay in control of
-the decisions.
+00:01:08,640 --> 00:01:12,200
+A missing phrase can trigger
+a helpful hint.
 
 21
-00:01:25,800 --> 00:01:29,780
-Prepare the validation evidence and launch
-checklist, then pause.
+00:01:12,200 --> 00:01:15,600
+Finding the phrase tells us it's there.
 
 22
-00:01:29,780 --> 00:01:32,440
-Release readiness is not permission to
-publish,
+00:01:15,600 --> 00:01:20,640
+A person still needs to decide
+whether the instructions make sense.
 
 23
-00:01:32,440 --> 00:01:37,480
-and this workshop stops before public
-release. Watch the live walkthrough,
+00:01:20,640 --> 00:01:23,600
+Review reports findings without editing.
 
 24
-00:01:37,480 --> 00:01:42,160
-then replay the copyable prompts at your
-own pace. The website brings the slides,
+00:01:23,600 --> 00:01:26,840
+Approve a fix, then review again.
 
 25
-00:01:42,160 --> 00:01:47,210
-instructions and resources together,
-repeatable, observable, inclusive, and
+00:01:26,840 --> 00:01:30,520
+Optional tests use
+a private personal copy.
 
 26
-00:01:47,210 --> 00:01:52,720
-human-led. Explore the workshop, get the
-plugin, and bring your next idea.
+00:01:30,520 --> 00:01:32,360
+You decide what to keep.
 
 27
-00:01:53,920 --> 00:01:56,710
-Build a learning experience people can put
-into practice.
+00:01:32,360 --> 00:01:35,520
+Publish starts with
+an existing repository.
 
 28
-00:01:57,600 --> 00:02:00,000
-[Instrumental music fades]
+00:01:35,520 --> 00:01:39,320
+Compare a private transfer
+with going public in place.
 
+29
+00:01:39,320 --> 00:01:42,920
+Preparing a launch checklist
+isn't permission to publish.
+
+30
+00:01:42,920 --> 00:01:45,240
+That's where our workshop stops.
+
+31
+00:01:45,240 --> 00:01:48,320
+Explore the slides and copy the prompts.
+
+32
+00:01:48,320 --> 00:01:52,870
+Bring a skill you teach often, and turn
+it into something people can practise.
+
+33
+00:01:53,100 --> 00:01:59,700
+[Music rises, then fades out]

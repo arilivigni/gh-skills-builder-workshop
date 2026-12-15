@@ -2,13 +2,15 @@
 
 A presenter kit for a live, 60-minute introductory workshop on the [gh-skills-builder](https://gh.io/gh-skills-builder) plugin for GitHub Copilot.
 
+[Workshop site, slides and prompts](https://arilivigni.github.io/gh-skills-builder-workshop/) · [Plugin README](https://github.com/arilivigni/gh-skills-builder#readme) · [Installation](https://github.com/arilivigni/gh-skills-builder#installation)
+
 On stage, you turn an idea into *Copilot app Cleared for Takeoff* (working title), a small GitHub Skills exercise built on the [Tailspin Toys](https://github.com/github-samples/tailspin-toys) sample app. Along the way you show every part of the plugin: its one agent, `@github-skills-orchestrator`, and its five skills.
 
 | | |
 | --- | --- |
 | **Format** | Presenter-led live walkthrough; the slides set the stage. Attendees watch and can repeat the prompts later. |
 | **Audience** | Anyone who teaches, onboards, or shares technical knowledge: educators, open source maintainers, hackathon organizers, DevRel, startups, and enterprise enablement teams. |
-| **Live result** | A 15–20-minute learner exercise with three graded steps and workflow-backed feedback, plus a clear view of the human approvals around it. |
+| **Exercise design** | One issue, three steps and a 30–60-minute learner target. The presenter shows saved evidence or an illustration, not a live test or release. |
 | **Timing** | 45 minutes of content, a 5-minute flex buffer, and 10 minutes of protected Q&A. |
 
 ## Agenda
@@ -17,8 +19,8 @@ On stage, you turn an idea into *Copilot app Cleared for Takeoff* (working title
 | --- | --- | --- | --- |
 | 0:00–0:06 | Set the stage | Plugin install, one agent and five skills | 1–8 |
 | 0:06–0:12 | Phase I: outline and Gate 1 | `/github-skills-outline` | 9 |
-| 0:12–0:16 | Hand-off Authorization | `handoff.sh` creates the private authoring repo | 9 |
-| 0:16–0:27 | Phase II: bootstrap and one fail-to-pass check | `/github-skills-bootstrap` | 10 |
+| 0:12–0:16 | Hand-off Authorization | `handoff.sh` stages Tailspin locally | 9 |
+| 0:16–0:27 | Phase II: build, remote setup and a feedback example | `/github-skills-bootstrap` | 10 |
 | 0:27–0:35 | Phase III: report-only review and one approved fix | `/github-skills-review` | 11 |
 | 0:35–0:41 | Phase IV: release readiness, no publication | `/github-skills-publish` | 12 |
 | 0:41–0:45 | Recap | `/github-skills-orchestrate`, shown but not run | 13 |
@@ -29,7 +31,7 @@ Every live segment has a hard stop and a rehearsed fallback. The [run of show](r
 
 ## What learners build
 
-The exercise teaches a new Tailspin teammate three Copilot customization habits. Validation checks what each learner wrote, not just whether a file exists.
+The exercise teaches a new Tailspin teammate three Copilot customization habits. The workflow checks for a file and a required phrase. People review the meaning, preserved instructions and frontmatter. A phrase cannot prove model behavior.
 
 1. Add a TSDoc convention to `.github/copilot-instructions.md`.
 2. Give the existing `quality-checks` skill an evidence-based reporting format.
@@ -41,8 +43,8 @@ Filtering features, Plan and Autopilot practice, Agent Merge, and MCP are mentio
 
 ```mermaid
 flowchart LR
-  A["Quick chat<br/>Prompt 1 + Gate 1"] --> B["Hand-off Authorization<br/>handoff.sh"]
-  B --> C["Project session<br/>Prompt 2: bootstrap"]
+  A["Quick chat<br/>Prompt 1 + Gate 1"] --> B["Local starter<br/>handoff.sh"]
+  B --> C["Bootstrap: build locally<br/>2a: create / 2b: push"]
   C --> D["Prompt 3: review<br/>3b: approved fix"]
   D --> E["Prompt 4: readiness<br/>4b: publish plan, not run"]
 ```
@@ -51,14 +53,20 @@ Use one quick chat for the outline and the hand-off, then one project session fo
 
 | Approval | Grants | Side effect |
 | --- | --- | --- |
-| Gate 1 | The outline, title, and repository name | None |
-| Hand-off Authorization | One run of `handoff.sh` | A private authoring repo with the Tailspin starter commit, pushed |
+| Gate 1 | Outline, title, name, checks, build owner and intended destination | None |
+| Hand-off Authorization | One run of `handoff.sh` | Local starter commit only |
+| Bootstrap 2a | Create the verified private target | Empty repository with Actions off and template status on |
+| Bootstrap 2b | Push the inspected commit to `main` | Verify the revision and disable every source workflow before restoring Actions |
 | Gate 2 | Acceptance of the build, before review | None |
 | Fix round (Prompt 3b) | One targeted fix for a real finding | Edits in the authoring repo |
-| Gate 3 | Readiness materials for a reviewed build | None |
-| Publication authorization | Publishing a public learner template | **Never given on stage** |
+| Gate 3 | Sign-off on the reviewed revision with no known blockers | None |
+| Gate 4 | A specific transfer or public release in place | **Never given on stage** |
 
-Review is report-only. It changes nothing until you approve a separate fix round.
+Review is report-only. Return to Bootstrap for an approved fix. The initial push approval does not cover a new revision. Accept the new build and review it again. You can review local work, but only prepare a release when the reviewed files match the pushed revision.
+
+Optional smoke or full tests consume Actions minutes and require separate consent for a private personal copy, startup and each step. Keep recorded test artifacts unless cleanup is explicitly authorized.
+
+Publish needs an existing, pushed, reviewed repository. Recommend private same-name transfer to `skills` and stop private for maintainer handoff. Alternatively, name another organization, go public in place outside `skills`, or stay private. A plan does not authorize any of these operations.
 
 ## What's in this repository
 
@@ -66,15 +74,16 @@ Review is report-only. It changes nothing until you approve a separate fix round
 | --- | --- |
 | [`run-of-show.md`](run-of-show.md) | Everything you need on stage: agenda, slide cues, speaker notes, every prompt and command, hard stops, and fallbacks |
 | [`demo-prestage-checklist.md`](demo-prestage-checklist.md) | Rehearsal, fallback preparation, and day-of checks |
-| [`handoff.sh`](handoff.sh) | Creates the private authoring repo and imports the Tailspin starter |
-| `gh-skills-builder-workshop-light.pptx`<br>`gh-skills-builder-workshop-dark.pptx` | Decks with the same content: 14 presented slides plus a hidden backup title slide (15). Speaker notes are synced from `run-of-show.md`. |
-| `gh-skills-builder-workshop-dark.bento.html` | The same 14 slides as a single-file [Bento](https://bento.page) deck that runs in a browser, with the dark deck's artwork and the same speaker notes. Generated; see [Rebuilding the decks](#rebuilding-the-decks). |
+| [`handoff.sh`](handoff.sh) | Imports the Tailspin starter into a new local folder |
+| [`gh-skills-builder-workshop-dark.bento.html`](gh-skills-builder-workshop-dark.bento.html) | **Present from this file.** It has 14 v3.1.1 slides, a hidden backup title (15), and the speaker notes and prompts from the run of show. |
+| `gh-skills-builder-workshop-light.pptx`<br>`gh-skills-builder-workshop-dark.pptx` | PowerPoint copies of the same 14 v3.1.1 slides and hidden backup title (15), with the speaker notes from the run of show. Present from the Bento deck unless you need PowerPoint; then run `python3 build/sync-notes.py --check` first. |
 | [`site/`](site/index.html) | The public workshop website: install steps, agenda, scenario, every prompt with a copy button, the hand-off script, and the slides. See [Workshop website](#workshop-website). |
 | [`visuals/`](visuals/slide-placement.md) | Slide artwork, the plugin QR code, and placement notes |
-| [`fallback/`](fallback/README.md) | Saved rehearsal outputs for each hard stop |
+| [`fallback/`](fallback/README.md) | Illustrations and instructions for capturing your own rehearsal evidence |
 | [`clips/`](clips/README.md) | Local-only fallback recordings (git-ignored) |
 | [`build/`](build/README.md) | Scripts to rebuild, validate, and preview the decks and the website |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Checks the website against `run-of-show.md` and publishes it to GitHub Pages |
+| [`.github/workflows/decks.yml`](.github/workflows/decks.yml) | Checks that both PowerPoint decks match `run-of-show.md` and carry no legacy names or account metadata |
 
 ## Prepare
 
@@ -84,7 +93,7 @@ Review is report-only. It changes nothing until you approve a separate fix round
    copilot plugin install gh-skills-builder@awesome-copilot
    ```
 
-   If the marketplace isn't registered yet, first run `copilot plugin marketplace add github/awesome-copilot`. Use gh-skills-builder 3.0.0 or later; the prompts use its `github-skills-*` skill names. In the Copilot app, confirm that `@github-skills-orchestrator` and the five slash commands are available.
+   If the marketplace isn't registered yet, first run `copilot plugin marketplace add github/awesome-copilot`. Rehearse with gh-skills-builder **v3.1.1**. Confirm `@github-skills-orchestrator` and all five slash commands are available.
 2. Clone this repository. The prompts refer to its absolute path as `<workshop-repo>`, because a quick chat has no working directory.
 3. Work through the [pre-stage checklist](demo-prestage-checklist.md):
    - dry-run `handoff.sh`;
@@ -95,7 +104,7 @@ Review is report-only. It changes nothing until you approve a separate fix round
 
 ## Deliver
 
-- Present the light or dark PowerPoint deck, whichever suits the room, or the [Bento deck](#the-bento-deck) if you'd rather present from a browser.
+- Present the [Bento deck](#the-bento-deck) with the current speaker notes.
 - Follow the [run of show](run-of-show.md). It has every slide cue, speaker note, prompt, and command, so you don't need presenter view or any other file. View it on GitHub so each prompt has a copy button.
 - Use **Interactive** mode throughout:
   - **Auto → Intelligence** for the outline quick chat;
@@ -112,9 +121,9 @@ Review is report-only. It changes nothing until you approve a separate fix round
 
 The script:
 
-1. Creates `<owner>/<name>` as a **private** repository with `gh` and clones it under `parent-dir` (default `~/src/workshop-demo`).
+1. Creates a fresh local folder named for the exercise under `parent-dir` (default `~/src/workshop-demo`).
 2. Imports a shallow copy of Tailspin Toys as one MIT-licensed starter commit.
-3. Pushes `main`.
+3. Prints the folder to open on `main`. The owner argument is context only; there is no remote.
 
 It leaves out:
 
@@ -122,9 +131,11 @@ It leaves out:
 - the maintainer triage workflow;
 - CODEOWNERS.
 
-As a result, the exercise's Step 0 opens only its own instructions issue.
+This avoids competing issue seeding. Verify that Step 0 opens exactly one exercise issue during an approved rehearsal.
 
-`--dry-run` builds the same commit in a local repository without creating or pushing anything on GitHub. It still clones Tailspin, so it needs a network connection. The script requires an authenticated `gh`, `git`, and `rsync`.
+Both forms, including the compatibility alias `--dry-run`, **write locally only**. Use Bash, Git with a commit identity, `rsync` and network access to fetch Tailspin. Use a fresh destination, not a folder containing earlier work.
+
+Bootstrap verifies your authenticated handle or an explicitly permitted organization, never another person, `github` or `skills`. It checks permissions and private visibility policy before creation. For reuse, confirm identity, admin and push access first. If you defer the remote, return to Bootstrap before Publish.
 
 ## The Bento deck
 
@@ -134,14 +145,14 @@ As a result, the exercise's Step 0 opens only its own instructions issue.
 2. Press <kbd>S</kbd> for the speaker view with notes, <kbd>F</kbd> to toggle full screen, and <kbd>Esc</kbd> to stop.
 3. Advance with the arrow keys, a clicker, or a swipe. Clicking a slide does not advance it, and the on-screen arrows are hidden so they don't cover the slide.
 
-The deck is generated from the dark PowerPoint deck and the run of show. Changes made in the Bento editor are overwritten by the next build, so make them in `build/build-bento.py` instead. This presenter deck is always dark; the website's copy, below, can also show the light slides.
+The [Bento build](build/README.md#bento-deck) takes artwork from PowerPoint, slide text from `build/build-bento.py`, and speaker notes from the [run of show](run-of-show.md). Edit those sources rather than the generated HTML. The presenter deck is dark; the website offers both themes without speaker notes.
 
 ## Workshop website
 
 [`site/`](site/index.html) is a static, single-page site for attendees: what the plugin is, how to install it, the agenda, the scenario, the approval gates, every prompt with a copy button, the hand-off script to download, the slides, and links to go further. It has no build step and no dependencies.
 
 - **Preview it:** `python3 -m http.server --directory site 8000`, then open <http://localhost:8000>.
-- **Publish it:** in **Settings → Pages**, set **Source** to **GitHub Actions**. The [workflow](.github/workflows/pages.yml) checks every pull request that touches the site and deploys each push to `main`. The site is public even though this repository is private, and Pages for a private repository needs a paid plan.
+- **Publish it:** both the repository and site are public. With **GitHub Actions** as the Pages source, the [workflow](.github/workflows/pages.yml) checks site pull requests and deploys qualifying changes on `main`.
 - **Keep it in sync:** the prompts and `site/downloads/handoff.sh` are copied from `run-of-show.md` and `handoff.sh` by `python3 build/sync-site.py`. The workflow fails if you forget.
 
 The embedded slides are a read-only copy of the Bento deck, without speaker notes. The page's social preview image uses the absolute URL `https://arilivigni.github.io/gh-skills-builder-workshop/`; update `og:image` in `site/index.html` if the site moves.
@@ -152,22 +163,22 @@ The header has a **System / Light / Dark** switch. **System** follows the visito
 
 ### Two-minute workshop trailer
 
-The trailer sits immediately below the website hero. It uses the actual Bento slides and website, a script grounded in `run-of-show.md`, locally generated AI narration directed in Australian English, and credited instrumental music. Playback is user-initiated, with English captions and an expandable transcript.
+The v3.1.1 trailer follows the Tailspin Toys exercise from local setup to release readiness. It shows why creating a repository, pushing the first revision and publishing each need separate approval. The website player starts on demand and includes Australian English AI narration, background music, English captions and an expandable transcript.
 
 - [Watch the standalone MP4](site/assets/video/gh-skills-builder-workshop-trailer.mp4).
 - Download [SRT captions](site/assets/video/gh-skills-builder-workshop-trailer.srt), [WebVTT captions](site/assets/video/gh-skills-builder-workshop-trailer.vtt), or the [transcript](site/assets/video/gh-skills-builder-workshop-trailer-transcript.txt).
-- Read the [voice and music credits](site/assets/video/credits.txt).
+- Read the [narration and visual credits](site/assets/video/credits.txt).
 
-The embedded player, Open video link and Download MP4 link share one same-origin file. These assets deploy with `site/` after the PR is merged and the Pages workflow succeeds; a branch preview is not a live publication. For standalone playback with captions, download the MP4 and matching SRT together.
+The embedded player, Open video link and Download MP4 link share one same-origin file. The website uses WebVTT to keep captions clear of the install command and approval prompts. For standalone playback, download the MP4 and matching SRT together. These assets deploy with `site/` after the PR is merged and the Pages workflow succeeds; a branch preview is not a live publication.
 
-To replace the trailer, update the MP4, poster, captions, transcript, credits and `media-info.json` together under `site/assets/video/`, plus the inline transcript in `site/index.html`. Keep the video at 1920 × 1080, 30 fps, 120 seconds, H.264/AAC with fast start, and at most 40 MiB. Regenerate the media checksum/metadata from the actual output, not estimates. Keep model weights, source recordings and render intermediates out of this repository. Run the public-content and prompt-sync tests before publishing.
+To replace the trailer, update the MP4, poster, captions, transcript, credits and `media-info.json` together under `site/assets/video/`, plus the inline transcript in `site/index.html`. Keep the video at 1920 × 1080, 30 fps, 120 seconds, H.264/AAC with fast start, and at most 40 MiB. Regenerate the media checksum/metadata from the actual output, not estimates. Keep model weights, source recordings, standalone music, license certificates and render intermediates out of this repository. Run the public-content and prompt-sync tests before publishing.
 
 ## Rebuilding the decks
 
-The committed decks are ready to present. Speaker notes come from [`run-of-show.md`](run-of-show.md). After editing it, run:
+Speaker notes come from [`run-of-show.md`](run-of-show.md). Regenerate the web outputs and check PowerPoint parity separately:
 
 ```bash
-python3 build/sync-notes.py   # notes in both PowerPoint decks
+python3 build/sync-notes.py --check  # compare both PowerPoint decks without rewriting them
 python3 build/build-bento.py  # Bento deck and website slides
 python3 build/sync-site.py    # website prompts and handoff.sh copy
 ```

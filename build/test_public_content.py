@@ -24,6 +24,10 @@ LEGACY = re.compile(
     )
 )
 
+# Placeholder title from the 2026 GitHub presentation template. Built from parts so this file
+# does not match its own scan.
+TEMPLATE_INSTRUCTIONS = re.compile("presentation template " + "instructions", re.IGNORECASE)
+
 
 def text_files():
     for path in ROOT.rglob("*"):
@@ -50,6 +54,20 @@ class LegacyNameTests(unittest.TestCase):
 
     def test_no_pre_3_0_skill_names_in_decks(self):
         hits = [f"{name}: {match.group(0)}" for name, xml in pptx_xml() for match in LEGACY.finditer(xml)]
+        self.assertEqual(hits, [])
+
+
+class DeckMetadataTests(unittest.TestCase):
+    def test_decks_carry_no_co_authoring_change_logs(self):
+        # Office writes the editing account (e-mail and directory id) into these parts.
+        hits = []
+        for path in ROOT.glob("*.pptx"):
+            with zipfile.ZipFile(path) as archive:
+                hits += [f"{path.name}: {name}" for name in archive.namelist() if name.startswith("ppt/changesInfos/")]
+        self.assertEqual(hits, [], "remove ppt/changesInfos/ from the deck; see build/README.md")
+
+    def test_no_template_instruction_text_in_decks(self):
+        hits = [name for name, xml in pptx_xml() if TEMPLATE_INSTRUCTIONS.search(xml)]
         self.assertEqual(hits, [])
 
 
@@ -147,6 +165,7 @@ class TrailerTests(unittest.TestCase):
         self.site = ROOT / "site"
         self.media = self.site / "assets" / "video"
         self.prefix = "gh-skills-builder-workshop-trailer"
+        self.transcript = (self.media / f"{self.prefix}-transcript.txt").read_text().strip().split("\n\n")
         self.parser = TrailerCollector()
         self.parser.feed((self.site / "index.html").read_text())
 
@@ -193,26 +212,31 @@ class TrailerTests(unittest.TestCase):
         self.assertEqual(len(self.tags("details")), 1)
         self.assertEqual(len(self.tags("summary")), 1)
         inline = " ".join(" ".join(self.parser.text).split())
-        transcript = (self.media / f"{self.prefix}-transcript.txt").read_text()
-        self.assertIn("Install the plugin from the awesome-copilot marketplace "
-                      "in the Copilot app or CLI.", transcript)
-        for paragraph in transcript.strip().split("\n\n")[2:]:
-            self.assertIn(" ".join(paragraph.split()), inline)
+        self.assertIn(" ".join(self.transcript[1:]), inline)
+        self.assertIn("Import the starter locally.", inline)
+        self.assertIn("Publish starts with an existing repository.", inline)
+        self.assertIn("Australian English AI narration", inline)
+        self.assertIn("without cloning a human voice", inline)
+        self.assertIn("assets/video/credits.txt", [link.get("href") for link in self.tags("a")])
         credits = (self.media / "credits.txt").read_text()
-        for credit in ("Kevin MacLeod", "creativecommons.org/licenses/by/4.0/",
-                       "Qwen3-TTS", "synthetic speech"):
+        for credit in ("run-of-show.md", "Australian English", "Qwen3-TTS", "synthetic speech"):
             self.assertIn(credit, credits)
+        self.assertNotIn("\nMUSIC\n", credits)
+        self.assertNotIn("Music:", inline)
 
     def test_caption_formats_agree_and_cues_fit_the_video(self):
         vtt = (self.media / f"{self.prefix}.vtt").read_text()
         srt = (self.media / f"{self.prefix}.srt").read_text()
         self.assertTrue(vtt.startswith("WEBVTT\n\n"))
-        self.assertEqual(re.sub(r"(\d{2}:\d{2}:\d{2})\.(\d{3})", r"\1,\2",
-                                vtt[len("WEBVTT\n\n"):]), srt)
+        # SRT doesn't support WebVTT's line placement above commands and prompts.
+        body = re.sub(r"( --> \d{2}:\d{2}:\d{2}\.\d{3}) line:(?:\d{1,2}|100)%\n",
+                      r"\1\n", vtt[len("WEBVTT\n\n"):])
+        self.assertEqual(re.sub(r"(\d{2}:\d{2}:\d{2})\.(\d{3})", r"\1,\2", body), srt)
         previous_end = 0
         cues = re.findall(r"(\d{2}:\d{2}:\d{2}\.\d{3}) --> "
                           r"(\d{2}:\d{2}:\d{2}\.\d{3})\n(.*?)(?:\n\n|$)",
-                          vtt, re.S)
+                          body, re.S)
+        self.assertEqual(len(cues), len(srt.strip().split("\n\n")))
         self.assertGreater(len(cues), 10)
         for start, end, text in cues:
             def seconds(value):
@@ -225,7 +249,11 @@ class TrailerTests(unittest.TestCase):
             self.assertTrue(all(len(line) <= 42 for line in text.splitlines()))
             previous_end = seconds(end)
         self.assertIn("gh-skills-builder", vtt)
-        spoken = " ".join(" ".join(text.split()) for _, _, text in cues)
+        self.assertIn("music", cues[0][2].lower())
+        self.assertIn("music", cues[-1][2].lower())
+        spoken = " ".join(line for _, _, text in cues for line in text.splitlines()
+                          if not line.startswith("["))
+        self.assertEqual(spoken, " ".join(self.transcript[2:]))
         self.assertIn("Install the plugin from the awesome-copilot marketplace "
                       "in the Copilot app or CLI", spoken)
 
@@ -241,6 +269,11 @@ class TrailerTests(unittest.TestCase):
         self.assertEqual(info["video_frames"], 3600)
         self.assertAlmostEqual(info["duration_seconds"], 120, delta=1 / 30)
         self.assertEqual((info["video_codec"], info["audio_codec"]), ("h264", "aac"))
+        self.assertEqual(info["pixel_format"], "yuv420p")
+        credits = (self.media / "credits.txt").read_text()
+        for revision in (info["source_revision"], info["original_capture_revision"]):
+            self.assertRegex(revision, r"^[0-9a-f]{40}$")
+            self.assertIn(revision, credits)
 
     def test_mp4_metadata_precedes_media_for_fast_start(self):
         path = self.media / f"{self.prefix}.mp4"

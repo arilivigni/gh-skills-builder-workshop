@@ -113,7 +113,7 @@ def build(theme):
     text(s, 8.02, 6.35, 4.65, .4, "Ari LiVigni", 18, t["muted"])
     note(s, "0:00-0:01 (slides 1-2). Welcome. In 60 minutes we turn one small idea into a "
          "self-paced GitHub Skills exercise and see all four builder phases. The exercise: "
-         "Cleared for Takeoff, a 15-20-minute Copilot quick-start inside Tailspin Toys with "
+         "Cleared for Takeoff, a 30-60-minute Copilot quick-start inside Tailspin Toys with "
          "three graded steps. Most of this session is a live walkthrough; the slides set the stage. "
          "Content ends by 0:45 and Q&A is protected from 0:50.")
 
@@ -123,8 +123,8 @@ def build(theme):
     text(s, .6, 5.14, 3.2, 1.1, "Mostly live.\nCheckpoints protect the demo.", 21, t["body"])
     agenda = [
         ("00-06", "Get oriented", "Plugins, installation, and the quick-start scenario"),
-        ("06-16", "Outline + hand-off", "Three learner steps, a name, and a private repo"),
-        ("16-27", "Bootstrap", "From outline to files, plus one fail-to-pass check"),
+        ("06-16", "Outline + hand-off", "Three learner steps and a local starter"),
+        ("16-27", "Bootstrap", "Build locally, then approve creation and push"),
         ("27-35", "Review", "Report findings, approve one fix, review again"),
         ("35-41", "Publish readiness", "Evidence and a launch plan, without publishing"),
         ("41-60", "Recap + Q&A", "Takeaways by 0:45, then a buffer and Q&A by 0:50"),
@@ -169,7 +169,7 @@ def build(theme):
     # 4: Marketplace is the primary install path. Keep the provided QR untouched.
     s = new()
     heading(s, "Add the toolkit. Start building.",
-            "gh-skills-builder is available in the Awesome Copilot marketplace.")
+            "Find gh-skills-builder in Awesome Copilot. Check for v3.1.1.")
     for i, (title, body) in enumerate([
         ("Find it", "Open Plugins in the Copilot app.\nFind gh-skills-builder."),
         ("Review + install", "Review the source and capabilities.\nInstall and enable for your session."),
@@ -194,7 +194,7 @@ def build(theme):
          "Check installation with 'copilot plugin list'. In an interactive CLI session: "
          "'/plugin install gh-skills-builder@awesome-copilot'. VS Code alternative: "
          "Extensions search '@agentPlugins', or Command Palette > Chat: Plugins. "
-         "Review external source before installing. The marketplace listing is pinned to a release; "
+         "Review external source before installing. The marketplace listing is pinned to a commit; "
          "new local or unreleased skill changes are not automatically available from that listing. "
          "Sources: https://github.com/github/awesome-copilot#install-a-plugin ; "
          "https://awesome-copilot.github.com/plugin/gh-skills-builder/")
@@ -202,7 +202,7 @@ def build(theme):
     # 5: Clearly distinguish the authoring demo from the learner's feature work.
     s = new()
     heading(s, "Today's scenario: Tailspin Toys",
-            "Build a 15–20-minute Copilot quick-start inside Tailspin Toys.")
+            "One issue, three steps, 30–60 minutes of learner practice.")
     card(s, .75, 2.65, 5.45, 3.35, "Start with a real app",
          "Tailspin Toys as MIT starter code. Learners customize Copilot, not app features.", "1")
     card(s, 7.12, 2.65, 5.45, 3.35, "Teach three habits",
@@ -222,7 +222,7 @@ def build(theme):
          "opens only the exercise issue. "
          "Use candidate name copilot-app-cleared-for-takeoff; learner copies use skills-<repo>. "
          "Ask for names explicitly so the prompt works with the currently indexed release. "
-         "Actions checks what learners wrote; it cannot observe local app modes or prove "
+         "Actions checks file presence and a phrase; it cannot observe local app modes or prove "
          "future model behavior.")
 
     # 6: Human role, not a claim that autonomous generation replaces judgment.
@@ -257,13 +257,13 @@ def build(theme):
     # 9: Outline shows the idea-to-contract transformation.
     s = new()
     heading(s, "Outline: decide what success looks like",
-            "Input: a Tailspin idea. Output: an approved three-step journey.")
+            "Use the built-in interview to design one issue and three steps.")
     card(s, .75, 2.55, 3.8, 3.45, "Outcome",
-         "Three small Copilot customizations, done in 15–20 minutes.", "1")
+         "Start with an easy win: add one TSDoc rule.", "1")
     card(s, 4.77, 2.55, 3.8, 3.45, "Identity",
-         "Choose an exercise title and an eye-catching repository name.", "2")
+         "Choose a title, repo name, build owner and destination.", "2")
     card(s, 8.79, 2.55, 3.8, 3.45, "Validation",
-         "For every graded step: what can a workflow actually check?", "3")
+         "Check the file and phrase. Let people judge the policy.", "3")
     text(s, .8, 6.3, 11.8, .42, "/github-skills-outline", 24, t["green"], True)
     note(s, "0:06-0:12, keep fully live. Quick chat: Interactive mode, Auto > Intelligence. Paste Prompt 1. "
          "Narrate one Theory/Activity pair and its validation signal. Ask: what would prove the learner "
@@ -272,13 +272,9 @@ def build(theme):
          "default, copilot-app-cleared-for-takeoff, if needed. Gate 1, sent once: approve the outline and "
          "identity. Nothing is created yet. Check the returned single-block artifact starts with the title, "
          "Repository name, and Learner copy, then copy the whole block. "
-         "Hard stop 0:12: use the saved fallback/exercise-outline.md and say it is from rehearsal. "
-         "Hand-off, 0:12-0:16, stay on this slide. Say: Gate 1 approved the idea and created nothing; "
-         "the Hand-off Authorization is a separate approval for one private authoring repo; publishing is a "
-         "later gate. In the same quick chat, send the Hand-off Authorization from run-of-show.md and approve the "
-         "shell command out loud (the terminal is the fallback). handoff.sh <you> <approved-name> creates the "
-         "private repo, imports Tailspin Toys as one MIT starter commit without the upstream issue sources, "
-         "issue-seeding and triage workflows, or CODEOWNERS, and pushes. In the Copilot app, Add project on "
+         "Hard stop 0:12: label the included outline as illustrative. Confirm checks, owner and destination. "
+         "Hand-off, 0:12-0:16: authorize a local starter only. Both handoff.sh forms fetch the MIT sample, "
+         "remove upstream automation and commit locally without a remote. In the Copilot app, Add project on "
          "the folder it printed, then New session on main, Interactive, Auto > Balance. Paste Prompt 2 there "
          "with the whole outline artifact; the new session cannot see the quick-chat history. "
          "Hard stop 0:16: switch to the pre-added rehearsal project at checkpoint 00-idea.")
@@ -286,35 +282,34 @@ def build(theme):
     # 10: A readable file tree beside learner-visible outcomes.
     s = new()
     heading(s, "Bootstrap: make the outline runnable",
-            "Generate exercise files in the current repository, not a new GitHub remote.")
+            "Build locally. Approve private creation, then the first push.")
     box(s, .75, 2.5, 6.2, 3.55, t["panel"], t["outline"])
     text(s, 1.05, 2.85, 5.6, 2.85,
          "README.md\n.github/steps/\n    1-step.md ... x-review.md\n.github/workflows/\n    0-start-exercise.yml\n    1-step.yml ... 3-last-step.yml", 21)
-    text(s, 7.45, 2.72, 5.05, .5, "The learner gets", 27, bold=True)
-    text(s, 7.45, 3.55, 5.0, 1.85,
-         "A clear entry point.\nIssue-driven practice.\nChecks and useful feedback.", 24, t["body"])
+    text(s, 7.45, 2.72, 5.05, .5, "Protect the source", 27, bold=True)
+    text(s, 7.45, 3.4, 5.0, 2.4,
+         "Verify owner and permissions.\nActions off. Template on.\nPush the approved revision.\nDisable every source workflow.", 22, t["body"])
     text(s, .8, 6.3, 11.8, .42, "/github-skills-bootstrap", 23, t["green"], True)
     note(s, "0:16-0:27. Project session on the new repo: Interactive, Auto > Balance. Paste Prompt 2, "
          "replacing only its placeholder with the whole outline artifact; its header carries the approved "
-         "title and repository name, and the new session cannot see the quick-chat history. Its first "
-         "action saves the outline verbatim to .github/exercise-outline.md; show the file when it appears. "
+         "title and repository name, and the new session cannot see the quick-chat history. Verify the owner "
+         "and directory before saving .github/exercise-outline.md; show the file when it appears. "
          "Then show the README and Copy Exercise badge, the three step files, completion material, and "
          "workflow chaining. Learner work stays unsolved; keep the Tailspin MIT LICENSE and credit. "
          "Step 0 opens only the exercise instructions issue; there is no other issue seeding. "
          "Cap the wait at three minutes. Hard stop 0:19: if the build isn't ready to inspect, switch to the "
-         "rehearsal 02-bootstrapped state and say so. Then one fail-to-pass example on step 1, in a separate "
-         "disposable learner copy: the untouched starter fails with an actionable message; add the TSDoc "
-         "section; the check passes and the next step opens. Checks validate what learners wrote, not file "
-         "existence or future Copilot behavior. Use saved evidence or a clip if Actions is slow. "
-         "Bootstrap writes into this private authoring repo; publish creates the public learner-facing "
-         "template only after separate authorization. Gate 2 by 0:27: accept the build only if its evidence "
+         "rehearsal 02-bootstrapped state and say so. Bootstrap 2a creates a verified empty private target. "
+         "Check Actions off and template on before 2b authorizes the inspected revision. Verify the push and "
+         "disable all source workflows before restoring Actions. Show saved smoke evidence or a labeled "
+         "illustration. File and phrase checks do not prove semantics. Gate 2 by 0:27: accept only if evidence "
          "supports it, then move to the report-only review.")
 
     # 11: The review circuit is more useful than a text-only divider.
     art("03-review-fix-circuit",
         "0:27-0:35. /github-skills-review. Same session: Interactive, Auto > Balance. Paste Prompt 3. "
         "Three questions: does the untouched starter fail, does correct learner work pass, and is the "
-        "feedback clear and safe? Review reports findings without editing files. Hard stop 0:30: use the "
+        "feedback clear and safe? Review reports findings without editing files. Optional private personal "
+        "tests require consent per step; keep artifacts by default. No live tests. Hard stop 0:30: use the "
         "saved review if the live one is unfinished. Pick one real, supported finding, such as a weak grader, "
         "a workflow collision, or a learner accessibility issue; don't manufacture a defect. Approve only "
         "that fix with Prompt 3b, inspect the change and its checks, accept the fix round, then review "
@@ -326,20 +321,19 @@ def build(theme):
     # 12: Put the publication boundary in the visual hierarchy.
     s = new()
     heading(s, "Publish: prepare first. Authorize separately.",
-            "Release-ready content is not permission to publish it.")
+            "Start with a pushed, reviewed repository. Stop before Gate 4.")
     card(s, .75, 2.55, 5.65, 3.45, "Prepare the handoff",
          "Validation evidence.\nPR copy and release notes.\nLaunch checklist and known risks.", "P")
-    card(s, 6.92, 2.55, 5.65, 3.45, "Pause for authorization",
-         "Confirm the exact owner/repo.\nConfirm visibility.\nThen create, push, or transfer.", "H")
+    card(s, 6.92, 2.55, 5.65, 3.45, "Compare destinations",
+         "Private transfer to skills.\nTransfer to another org.\nGo public in place or stay private.", "H")
     text(s, .8, 6.3, 11.8, .42, "/github-skills-publish", 24, t["green"], True)
     note(s, "0:35-0:41. Same session: Interactive, Auto > Balance. Never Autopilot here: the authorization "
          "gate must stop for you. Paste Prompt 4, or show the saved 04-publish-ready materials. Keep the "
          "output short: observed validation evidence, untested risks, PR description, release notes, and "
          "launch checklist. Local checks alone don't prove a fresh GitHub copy works. Send Prompt 4b with "
          "<demo-owner>/copilot-app-cleared-for-takeoff to show the plan and the publication boundary. "
-         "Do not authorize it. The earlier private repo creation was not permission to publish, transfer, "
-         "change visibility, or create a public template. Publish can create a GitHub repository, but needs "
-         "explicit owner/repo and visibility authorization. Reconcile the README badge with the approved "
+         "Do not authorize it. Publish needs an existing pushed and reviewed repository. A same-name transfer "
+         "to skills stops private. Public in place is only an option outside skills. Check the badge against the "
          "target. Hard stop 0:38: show the saved readiness report and planned commands. End at 0:41.")
 
     # 13: Four takeaways with visual anchors.
@@ -348,7 +342,7 @@ def build(theme):
             "Start with expertise. Ship practice, validation, and useful feedback.")
     for i, (title, body) in enumerate([
         ("Repeatable", "Reuse the same authoring loop across audiences."),
-        ("Observable", "Check what learners wrote, not file presence."),
+        ("Observable", "Grade the signal. Review the meaning."),
         ("Inclusive", "Review clarity, navigation, and accessibility."),
         ("Human-led", "Approve the decisions and the final release."),
     ]):
