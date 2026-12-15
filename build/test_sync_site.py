@@ -52,7 +52,8 @@ class FenceTests(unittest.TestCase):
     def test_local_handoff_and_remote_permissions_are_separate(self):
         found = site.prompts(site.SOURCE.read_text(encoding="utf-8"))
         page = site.fill(site.PAGE.read_text(encoding="utf-8"), found)
-        order = ["gate-1", "handoff", "prompt-2", "bootstrap-create", "bootstrap-push", "gate-2"]
+        order = ["gate-1", "handoff", "prompt-2", "bootstrap-create", "bootstrap-push", "gate-2",
+                 "prompt-3", "prompt-3b", "fix-accept", "gate-3", "prompt-4", "prompt-4b"]
         positions = [page.index(f"<!-- prompt:{pid} -->") for pid in order]
         self.assertEqual(positions, sorted(positions))
         self.assertIn("commit it locally", found["handoff"])
@@ -61,6 +62,10 @@ class FenceTests(unittest.TestCase):
         self.assertIn("<commit-sha>", found["bootstrap-push"])
         self.assertIn("disabled_manually", found["bootstrap-push"])
         self.assertIn("No live tests", found["prompt-3"])
+        self.assertIn("Do not commit or push", found["prompt-3b"])
+        self.assertIn("uncommitted changes", found["fix-accept"])
+        self.assertNotIn("release-readiness materials", found["gate-3"])
+        self.assertIn("default branch", found["prompt-4"])
         self.assertIn("return to Bootstrap", found["prompt-4"])
         self.assertIn("No repository creation or initial push", found["prompt-4b"])
         self.assertNotIn("15–20-minute", page)

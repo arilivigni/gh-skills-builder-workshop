@@ -109,7 +109,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 | Bootstrap 2a / 2b | 0:16–0:27 | Approve the named empty private target and protections; separately approve the exact commit | Remote creation, then protected first push |
 | Gate 2 | By 0:27 | Accepting the build before review | None |
 | Fix round (Prompt 3b) | 0:30–0:35 | One targeted fix for one real finding | Edits in the authoring repo |
-| Gate 3 | By 0:35 | No known release blockers; prepare readiness only | None |
+| Gate 3 | By 0:35 | Sign off the reviewed revision with no known blockers | None |
 | Gate 4 | 0:35–0:41 | Exact transfer or public release in place. Prompt 4b is only a plan. | **Never given on stage** |
 
 ## 0:00–0:06 · Set the stage (slides 1–8)
@@ -634,15 +634,19 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 > **DO:** Prompt 3b approves a fix for that one finding. Replace `<finding-id>` with the finding you chose:
 >
 > ```text
-> I approve a bootstrap fix round for <finding-id> only. Make the targeted fix
-> and run its relevant checks. Stop for my build approval before running the
-> review again.
+> I approve a Bootstrap fix round for <finding-id> only. Apply the fix locally,
+> run the relevant checks and show the diff. Do not commit or push. Stop for
+> my build approval before running the review again.
 > ```
 >
-> **DO:** Inspect the change and its check results. Then accept the fix round and ask for a fresh review:
+> **DO:** Inspect the diff and checks. If continuing toward release, stay in Bootstrap. Approve the local commit separately. Confirm the existing source, protections and new commit ID before deciding on a separate push. The first push approval was for one revision only. If you stay local, you can still review the fix.
+>
+> **DO:** Accept the fix round only when satisfied, then ask for a fresh review:
 >
 > ```text
 > I accept the fix round. Re-run the report-only review with the same criteria.
+> Identify the revision and any uncommitted changes. Report whether it matches
+> the source default branch or is local only. Do not change anything.
 > ```
 >
 > **DO:** If no real finding exists, skip the fix. Show `fallback/fix-and-rereview.md` only if you have a matching rehearsal example. Otherwise explain the approval without sending it. Never sign off an illustrative review.
@@ -651,14 +655,14 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 >
 > **CLOCK:** Hard stop 0:35: start no more fix rounds. If needed, show the `03-reviewed` checkpoint and say what remains.
 >
-> **DO:** Gate 3, only if no known release blockers remain:
+> **DO:** Before Gate 3, check which revision was reviewed. If the source changed since review, review the new revision first. If blockers remain, name them and stop. Otherwise sign off the review only:
 >
 > ```text
-> No known release blockers remain in the reviewed build. Prepare
-> release-readiness materials only; do not publish.
+> No known release blockers remain. I sign off the reviewed build only.
+> Stop here. This does not authorize a push, transfer or public release.
 > ```
 >
-> **DO:** If blockers remain, name them. If a fix changed the approved revision, return to Bootstrap for a separately approved push and review the new revision. Only use Phase IV on an existing, pushed, reviewed build; otherwise discuss the prompts without sending them.
+> **DO:** Only send Prompts 4 and 4b when the reviewed files match the pushed commit on the source default branch. If changes are local or you cannot confirm the match, discuss the prompts without sending them. To resume later, return to Bootstrap, approve the exact push separately, then repeat build approval, review and sign-off.
 
 <!-- /speaker-notes -->
 
@@ -680,8 +684,10 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 > ```text
 > @github-skills-orchestrator Use /github-skills-publish for the
 > approved three-step exercise. Read its identity from
-> .github/exercise-outline.md. Verify that the reviewed commit is already
-> pushed. If not, stop and return to Bootstrap. Read-only planning only.
+> .github/exercise-outline.md. Verify the reviewed commit matches the source
+> default branch and no reviewed changes are uncommitted. If the source is
+> missing, different or unverified, stop and return to Bootstrap. After any
+> new push, require build approval, re-review and sign-off. Plan only.
 >
 > Prepare a short readiness report: validation evidence, untested risks, a PR
 > description, brief release notes, and a launch checklist. Clearly separate

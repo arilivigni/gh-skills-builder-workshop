@@ -362,7 +362,7 @@
               <tr><th scope="row">Bootstrap 2a / 2b</th><td data-label="When">0:16–0:27</td><td data-label="What it approves">A new private target and protections, then the inspected commit</td><td data-label="Side effect">Remote creation, then first push</td></tr>
               <tr><th scope="row">Gate 2</th><td data-label="When">By 0:27</td><td data-label="What it approves">Accepting the build before review</td><td data-label="Side effect">None</td></tr>
               <tr><th scope="row">Fix round (Prompt 3b)</th><td data-label="When">0:30–0:35</td><td data-label="What it approves">One targeted fix for one real finding</td><td data-label="Side effect">Edits in the authoring repo</td></tr>
-              <tr><th scope="row">Gate 3</th><td data-label="When">By 0:35</td><td data-label="What it approves">No known release blockers; prepare readiness only</td><td data-label="Side effect">None</td></tr>
+              <tr><th scope="row">Gate 3</th><td data-label="When">By 0:35</td><td data-label="What it approves">Sign off the reviewed revision with no known blockers</td><td data-label="Side effect">None</td></tr>
               <tr><th scope="row">Gate 4</th><td data-label="When">0:35–0:41</td><td data-label="What it approves">A specific transfer or release in place, not the plan in Prompt 4b</td><td data-label="Side effect"><strong>Never given on stage</strong></td></tr>
             </tbody>
           </table>
@@ -593,27 +593,33 @@ If a source file or browser canvas is unavailable, report it explicitly.<!-- /pr
         <p class="note"><strong>Optional rehearsal only:</strong> private tests consume Actions minutes. Approve a named disposable copy under your own handle, never the source or an organization. Record artifacts in a separate manifest. Approve startup and each step separately. Smoke covers one welcome issue, Step 1 failure, feedback, success and transition. A test push does not prove template startup. Full mode continues through completion. Keep artifacts by default; cleanup requires explicit approval.</p>
         <div class="code-block">
           <p class="code-label">Prompt 3b (optional) · Approve one fix</p>
-          <pre><code><!-- prompt:prompt-3b -->I approve a bootstrap fix round for <mark class="ph">&lt;finding-id&gt;</mark> only. Make the targeted fix
-and run its relevant checks. Stop for my build approval before running the
-review again.<!-- /prompt --></code></pre>
+          <pre><code><!-- prompt:prompt-3b -->I approve a Bootstrap fix round for <mark class="ph">&lt;finding-id&gt;</mark> only. Apply the fix locally,
+run the relevant checks and show the diff. Do not commit or push. Stop for
+my build approval before running the review again.<!-- /prompt --></code></pre>
         </div>
+        <p>Inspect the diff and checks. If you want the fix on GitHub, approve the local commit and a separate push in Bootstrap before re-review. Check the existing source, protections and new commit ID. The initial push approval does not carry over.</p>
         <div class="code-block">
           <p class="code-label">Accept the fix and review again</p>
-          <pre><code><!-- prompt:fix-accept -->I accept the fix round. Re-run the report-only review with the same criteria.<!-- /prompt --></code></pre>
+          <pre><code><!-- prompt:fix-accept -->I accept the fix round. Re-run the report-only review with the same criteria.
+Identify the revision and any uncommitted changes. Report whether it matches
+the source default branch or is local only. Do not change anything.<!-- /prompt --></code></pre>
         </div>
         <div class="code-block">
           <p class="code-label">Gate 3 · Sign off only when no blockers remain</p>
-          <pre><code><!-- prompt:gate-3 -->No known release blockers remain in the reviewed build. Prepare
-release-readiness materials only; do not publish.<!-- /prompt --></code></pre>
+          <pre><code><!-- prompt:gate-3 -->No known release blockers remain. I sign off the reviewed build only.
+Stop here. This does not authorize a push, transfer or public release.<!-- /prompt --></code></pre>
         </div>
 
         <h3 class="phase-title"><span class="phase-num">04</span> Publish readiness <span class="where">Same project session</span></h3>
+        <p><strong>Before sending either prompt:</strong> confirm the reviewed files match the pushed commit on the source default branch. You can review local work, but skip this phase until the match is verified. After a new push through Bootstrap, repeat build approval, review and sign-off.</p>
         <div class="code-block">
           <p class="code-label">Prompt 4 · Prepare release readiness</p>
           <pre><code><!-- prompt:prompt-4 -->@github-skills-orchestrator Use /github-skills-publish for the
 approved three-step exercise. Read its identity from
-.github/exercise-outline.md. Verify that the reviewed commit is already
-pushed. If not, stop and return to Bootstrap. Read-only planning only.
+.github/exercise-outline.md. Verify the reviewed commit matches the source
+default branch and no reviewed changes are uncommitted. If the source is
+missing, different or unverified, stop and return to Bootstrap. After any
+new push, require build approval, re-review and sign-off. Plan only.
 
 Prepare a short readiness report: validation evidence, untested risks, a PR
 description, brief release notes, and a launch checklist. Clearly separate

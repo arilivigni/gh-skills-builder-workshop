@@ -59,10 +59,12 @@ Use one quick chat for the outline and the hand-off, then one project session fo
 | Bootstrap 2b | Push the inspected commit to `main` | Verify the revision and disable every source workflow before restoring Actions |
 | Gate 2 | Acceptance of the build, before review | None |
 | Fix round (Prompt 3b) | One targeted fix for a real finding | Edits in the authoring repo |
-| Gate 3 | Readiness materials for a reviewed build | None |
+| Gate 3 | Sign-off on the reviewed revision with no known blockers | None |
 | Gate 4 | A specific transfer or public release in place | **Never given on stage** |
 
-Review is report-only. Return to Bootstrap for an approved fix, then review again. Optional smoke or full tests consume Actions minutes and require separate consent for a private personal copy, startup and each step. Keep recorded test artifacts unless cleanup is explicitly authorized.
+Review is report-only. Return to Bootstrap for an approved fix. The initial push approval does not cover a new revision. Accept the new build and review it again. You can review local work, but only prepare a release when the reviewed files match the pushed revision.
+
+Optional smoke or full tests consume Actions minutes and require separate consent for a private personal copy, startup and each step. Keep recorded test artifacts unless cleanup is explicitly authorized.
 
 Publish needs an existing, pushed, reviewed repository. Recommend private same-name transfer to `skills` and stop private for maintainer handoff. Alternatively, name another organization, go public in place outside `skills`, or stay private. A plan does not authorize any of these operations.
 
