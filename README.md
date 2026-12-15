@@ -75,8 +75,8 @@ Publish needs an existing, pushed, reviewed repository. Recommend private same-n
 | [`run-of-show.md`](run-of-show.md) | Everything you need on stage: agenda, slide cues, speaker notes, every prompt and command, hard stops, and fallbacks |
 | [`demo-prestage-checklist.md`](demo-prestage-checklist.md) | Rehearsal, fallback preparation, and day-of checks |
 | [`handoff.sh`](handoff.sh) | Imports the Tailspin starter into a new local folder |
-| `gh-skills-builder-workshop-light.pptx`<br>`gh-skills-builder-workshop-dark.pptx` | Prior edition: 14 presented slides and a hidden backup title slide (15). Use Bento until PowerPoint content and notes match v3.1.1. |
-| `gh-skills-builder-workshop-dark.bento.html` | The same 14 slides as a single-file [Bento](https://bento.page) deck that runs in a browser, with the dark deck's artwork and the same speaker notes. Generated; see [Rebuilding the decks](#rebuilding-the-decks). |
+| [`gh-skills-builder-workshop-dark.bento.html`](gh-skills-builder-workshop-dark.bento.html) | **Present from this file.** It has 14 v3.1.1 slides, a hidden backup title (15), and the speaker notes and prompts from the run of show. |
+| `gh-skills-builder-workshop-light.pptx`<br>`gh-skills-builder-workshop-dark.pptx` | Prior edition. Do not use the slide 9 hand-off prompt: it authorizes remote writes. Use the [local-only hand-off](run-of-show.md#hand-off-authorization) instead. |
 | [`site/`](site/index.html) | The public workshop website: install steps, agenda, scenario, every prompt with a copy button, the hand-off script, and the slides. See [Workshop website](#workshop-website). |
 | [`visuals/`](visuals/slide-placement.md) | Slide artwork, the plugin QR code, and placement notes |
 | [`fallback/`](fallback/README.md) | Illustrations and instructions for capturing your own rehearsal evidence |
@@ -144,7 +144,7 @@ Bootstrap verifies your authenticated handle or an explicitly permitted organiza
 2. Press <kbd>S</kbd> for the speaker view with notes, <kbd>F</kbd> to toggle full screen, and <kbd>Esc</kbd> to stop.
 3. Advance with the arrow keys, a clicker, or a swipe. Clicking a slide does not advance it, and the on-screen arrows are hidden so they don't cover the slide.
 
-The deck is generated from the dark PowerPoint deck and the run of show. Changes made in the Bento editor are overwritten by the next build, so make them in `build/build-bento.py` instead. This presenter deck is always dark; the website's copy, below, can also show the light slides.
+The [Bento build](build/README.md#bento-deck) takes artwork from PowerPoint, slide text from `build/build-bento.py`, and speaker notes from the [run of show](run-of-show.md). Edit those sources rather than the generated HTML. The presenter deck is dark; the website offers both themes without speaker notes.
 
 ## Workshop website
 

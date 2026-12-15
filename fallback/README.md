@@ -7,8 +7,8 @@ The included v3.1.1 materials are **illustrations, not observed results**. The e
 | `exercise-outline.md` | 0:12 | The complete approved outline artifact from Prompt 1 and Gate 1, starting with `# <title>`, `Repository name:`, and `Learner copy:`. |
 | `learner-validation.md` | 0:19 | Show the included illustration, or saved consented smoke evidence from a private personal test copy. No live Actions demo. |
 | `review-findings.md` | 0:30 | The report-only review from Prompt 3, with its findings, evidence, and untested risks. |
-| `fix-and-rereview.md` | 0:30 | One genuine rehearsal finding: the approved fix round (Prompt 3b), its checks, and the re-review result. |
-| `publish-readiness.md` | 0:38 | The readiness report from Prompt 4 and the Prompt 4b publication plan, which was shown but not authorized. |
+| `fix-and-rereview.md` | 0:30 | One genuine rehearsal finding: the approved fix round (Prompt 3b), its checks, the re-review result, the reviewed revision and whether the fix is still local. |
+| `publish-readiness.md` | 0:38 | The readiness report and unexecuted publication plan for the exact reviewed revision on the source default branch. If the revision is local or unverified, show Prompts 4 and 4b without sending them. |
 
 `exercise-outline.md` is a file, not a branch. If you switch to a different rehearsal repository, update its title, `Repository name:`, and `Learner copy:` lines together.
 

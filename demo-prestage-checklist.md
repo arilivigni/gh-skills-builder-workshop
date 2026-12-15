@@ -38,9 +38,10 @@ Prepare the **three-step** Copilot customization exercise, not the former filter
 | `04-publish-ready` | Reviewed build plus readiness materials; no implication that public release is authorized |
 
 - [ ] Save `fallback/review-findings.md` with actual findings or an honest no-findings report. If a genuine finding is available, save the fix diff and re-review evidence as `fallback/fix-and-rereview.md`. Do not inject a defect to manufacture a live finding.
+- [ ] If the fix stays local, re-review it and discuss Prompts 4 and 4b without sending them. To continue toward release, approve the new commit and push separately in Bootstrap. Repeat build approval, review and sign-off. Before sending either prompt, confirm the reviewed files match the source default branch with no uncommitted changes.
 - [ ] Rehearse optional Prompt 3a: the browser canvas shows the full README, all numbered steps in numeric order, and completion material with working navigation and local images, without changing exercise files or uploading private content. Check that temporary preview files stay outside the repo and any server binds only to loopback. Leave the rehearsal project's canvas open as the fallback if the live one is unavailable or slow.
 - [ ] Decide before presenting what Prompt 3a replaces. If it runs live, show the saved fix from `fallback/fix-and-rereview.md` instead of a live Prompt 3b fix round, so Phase III still ends by 0:35.
-- [ ] Save `fallback/publish-readiness.md` with checks performed, risks, PR description, release notes, launch checklist, and unexecuted publication plan.
+- [ ] For a pushed, reviewed revision, save `fallback/publish-readiness.md` with checks performed, risks, PR description, release notes, launch checklist, and unexecuted publication plan.
 - [ ] Use the [illustrative feedback example](fallback/learner-validation.md) unless you have matching evidence. Keep private links, test manifests and logs outside this public repository. Never treat the prior custom-grader rehearsal as current.
 - [ ] Optional rehearsal only: follow the [testing guide](https://github.com/arilivigni/gh-skills-builder/blob/v3.1.1/skills/github-skills-review/references/testing-guide.md). Confirm Actions costs, mode and a named private personal throwaway, never an organization or source. Record protected source ID and scope outside both repos before creation. Track actual artifacts. Get consent before startup and before each step.
 - [ ] Record revision, trigger, one welcome issue, Step 1 negative example, feedback, correction and transition. A test-only trigger is not proof of template startup. Full mode also covers later steps, recap and completion. Offer cleanup only for recorded test artifacts; keep by default. Do not test or delete on stage.
@@ -70,13 +71,15 @@ Prepare the **three-step** Copilot customization exercise, not the former filter
 - [ ] Confirm one agent and five skill commands: `/github-skills-orchestrate`, `/github-skills-outline`, `/github-skills-bootstrap`, `/github-skills-review`, `/github-skills-publish`. Rehearse actual app UI rather than assuming quick-chat tools or Auto tiers are available.
 - [ ] Rehearse the install demonstration in at most 60 seconds, or plan to skip it. Attendees can install later; their setup is not a dependency for the presenter demo.
 - [ ] Verify Interactive settings; prefer Auto → Intelligence for the quick chat and Auto → Balance for the project session, where available.
-- [ ] Open the light/dark decks and confirm the QR resolves. Check that the slide 2 agenda matches the run-of-show times, and run `python3 build/sync-notes.py --check` to confirm both decks' speaker notes match the run of show.
+- [ ] Open [the presenter Bento deck](gh-skills-builder-workshop-dark.bento.html) locally and press **S** for notes. Check the slide 2 agenda and slide 14 QR code. The website slides omit speaker notes.
+- [ ] Check the approval sequence before copying prompts: slide 9 [stages Tailspin locally](run-of-show.md#hand-off-authorization), slide 10 separates creation from the first push, and slide 12 starts from a pushed, reviewed repository. Never paste a hand-off prompt that authorizes creating a GitHub repository or pushing.
+- [ ] Keep both prior-edition PowerPoints off stage until `python3 build/sync-notes.py --check` passes for both and the visible Bootstrap and Publish slides match Bento. The notes check alone does not verify slide text.
 - [ ] Keep the presenting machine's fonts/display setup and local backup artifacts ready; do not depend on downloading assets on stage.
 
 ## Day of: T-30 minutes
 
 - [ ] Confirm auth, network, venue QR/link access, and backup connection. Do not expose tokens on screen.
-- [ ] Put the chosen deck on the shared screen, and open the [run of show](run-of-show.md) on GitHub on your own display so its prompts have copy buttons. You don't need presenter view.
+- [ ] Share just the presenter Bento slide window. Keep speaker notes and the [run of show](run-of-show.md) on your own display. Use the copy buttons on GitHub for prompts.
 - [ ] Start a fresh quick chat. Keep the pre-added rehearsal project available and a terminal ready as the command fallback.
 - [ ] Open matching saved evidence or the labeled Step 1 illustration. Close all mutation and cleanup dialogs.
 - [ ] Keep the rehearsal project's browser canvas open as the Prompt 3a fallback.
