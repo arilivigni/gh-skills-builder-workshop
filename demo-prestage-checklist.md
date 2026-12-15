@@ -73,7 +73,7 @@ Prepare the **three-step** Copilot customization exercise, not the former filter
 - [ ] Verify Interactive settings; prefer Auto → Intelligence for the quick chat and Auto → Balance for the project session, where available.
 - [ ] Open [the presenter Bento deck](gh-skills-builder-workshop-dark.bento.html) locally and press **S** for notes. Check the slide 2 agenda and slide 14 QR code. The website slides omit speaker notes.
 - [ ] Check the approval sequence before copying prompts: slide 9 [stages Tailspin locally](run-of-show.md#hand-off-authorization), slide 10 separates creation from the first push, and slide 12 starts from a pushed, reviewed repository. Never paste a hand-off prompt that authorizes creating a GitHub repository or pushing.
-- [ ] Keep both prior-edition PowerPoints off stage until `python3 build/sync-notes.py --check` passes for both and the visible Bootstrap and Publish slides match Bento. The notes check alone does not verify slide text.
+- [ ] Before presenting from either PowerPoint, confirm `python3 build/sync-notes.py --check` passes for both and the visible Bootstrap and Publish slides match Bento, ignoring Bento's phase tracker, which PowerPoint doesn't have. The notes check alone does not verify slide text.
 - [ ] Keep the presenting machine's fonts/display setup and local backup artifacts ready; do not depend on downloading assets on stage.
 
 ## Day of: T-30 minutes

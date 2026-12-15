@@ -76,7 +76,7 @@ Publish needs an existing, pushed, reviewed repository. Recommend private same-n
 | [`demo-prestage-checklist.md`](demo-prestage-checklist.md) | Rehearsal, fallback preparation, and day-of checks |
 | [`handoff.sh`](handoff.sh) | Imports the Tailspin starter into a new local folder |
 | [`gh-skills-builder-workshop-dark.bento.html`](gh-skills-builder-workshop-dark.bento.html) | **Present from this file.** It has 14 v3.1.1 slides, a hidden backup title (15), and the speaker notes and prompts from the run of show. |
-| `gh-skills-builder-workshop-light.pptx`<br>`gh-skills-builder-workshop-dark.pptx` | Prior edition. Do not use the slide 9 hand-off prompt: it authorizes remote writes. Use the [local-only hand-off](run-of-show.md#hand-off-authorization) instead. |
+| `gh-skills-builder-workshop-light.pptx`<br>`gh-skills-builder-workshop-dark.pptx` | PowerPoint copies of the same 14 v3.1.1 slides and hidden backup title (15), with the speaker notes from the run of show. Present from the Bento deck unless you need PowerPoint; then run `python3 build/sync-notes.py --check` first. |
 | [`site/`](site/index.html) | The public workshop website: install steps, agenda, scenario, every prompt with a copy button, the hand-off script, and the slides. See [Workshop website](#workshop-website). |
 | [`visuals/`](visuals/slide-placement.md) | Slide artwork, the plugin QR code, and placement notes |
 | [`fallback/`](fallback/README.md) | Illustrations and instructions for capturing your own rehearsal evidence |
