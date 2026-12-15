@@ -83,6 +83,7 @@ Publish needs an existing, pushed, reviewed repository. Recommend private same-n
 | [`clips/`](clips/README.md) | Local-only fallback recordings (git-ignored) |
 | [`build/`](build/README.md) | Scripts to rebuild, validate, and preview the decks and the website |
 | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Checks the website against `run-of-show.md` and publishes it to GitHub Pages |
+| [`.github/workflows/decks.yml`](.github/workflows/decks.yml) | Checks that both PowerPoint decks match `run-of-show.md` and carry no legacy names or account metadata |
 
 ## Prepare
 

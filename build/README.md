@@ -33,6 +33,8 @@ python3 -m unittest discover -s build -p 'test_sync_notes.py'
 
 The Bento deck has the same notes, so run `python3 build/build-bento.py` after `sync-notes.py`.
 
+[`../.github/workflows/decks.yml`](../.github/workflows/decks.yml) installs `requirements.txt` and runs these tests, `sync-notes.py --check` and `test_public_content.py` on pull requests that touch a PowerPoint deck, `run-of-show.md` or the notes scripts, so a deck that has fallen behind the run of show fails the check.
+
 ## Bento deck
 
 `build-bento.py` writes three things from `gh-skills-builder-workshop-dark.pptx`, `gh-skills-builder-workshop-light.pptx`, and `run-of-show.md`:
