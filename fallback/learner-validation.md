@@ -1,35 +1,17 @@
-# Learner validation evidence (rehearsal)
+# Step 1 feedback — illustration, not an Actions run
 
-Rehearsal output, 2026-10-27. Template: `arilivigni/copilot-app-cleared-for-takeoff-rehearsal` (private), bootstrap commit `a10b8b6`, toolkit `v0.9.3`.
+**No v3.1.1 pass is claimed.** The October 2026 rehearsal used different grading rules. Do not show its results as evidence for this exercise.
 
-| Copy | Purpose | State |
-| --- | --- | --- |
-| [`skills-copilot-app-cleared-for-takeoff-rehearsal`](https://github.com/arilivigni/skills-copilot-app-cleared-for-takeoff-rehearsal/issues/1) | Live demo | Step 1 failing; pass it on stage |
-| [`skills-copilot-app-cleared-for-takeoff-rehearsal-backup`](https://github.com/arilivigni/skills-copilot-app-cleared-for-takeoff-rehearsal-backup/issues/1) | Fallback | Step 1 passed; Step 2 posted |
+| Learner action in the copy | Expected response |
+| --- | --- |
+| Push an edit to `.github/copilot-instructions.md` on `main` without the required phrase. | The file exists but the phrase is missing. Stay on Step 1. |
+| Read the hint. | “Add the heading `TSDoc for exported functions` to `.github/copilot-instructions.md`. Under it, describe which TypeScript functions need documentation. Commit your change to `main`.” |
+| Add the heading and a rule for new or changed exported functions, then push again. | The two supported checks should succeed and post Step 2 in the same issue. |
 
-Step 0 succeeded in both copies and opened exactly one issue.
+**Ask the room:** Would the heading alone pass? Yes. A reviewer still needs to read the rule. An untouched repository does not itself trigger a path-filtered push.
 
-## Fail ([run](https://github.com/arilivigni/skills-copilot-app-cleared-for-takeoff-rehearsal/actions/runs/40561031194))
+## Rehearsal record
 
-Incomplete section pushed to `.github/copilot-instructions.md`:
+Use the [pre-stage checklist](../demo-prestage-checklist.md) before collecting real evidence. Record the version, source SHA, copy identity, trigger, one welcome issue, negative change and hint, corrected revision and Step 2 transition privately. State whether startup came from a test push or actual template generation. An observed smoke result does not prove the rest of the exercise.
 
-```markdown
-<!-- BEGIN WORKSHOP: TSDoc -->
-## Workshop: TSDoc for exported functions
-
-- Add a TSDoc comment with a summary, `@param`, and `@returns` to TypeScript code.
-<!-- END WORKSHOP: TSDoc -->
-```
-
-Feedback: 3 of 4 checks passed. ❌ "The workshop section applies the rule to new or changed exported functions". Tip: "Your section is missing: new, changed (or modified, updated)."
-
-## Pass ([run](https://github.com/arilivigni/skills-copilot-app-cleared-for-takeoff-rehearsal-backup/actions/runs/40561233568))
-
-On stage, replace the bullet in the live copy with these two lines, then commit to `main`:
-
-```markdown
-- Every new or changed exported TypeScript function must have a TSDoc comment (`/** ... */`) directly above it.
-- The TSDoc comment includes a one-line summary, an `@param` tag for each parameter, and an `@returns` tag.
-```
-
-Result: Step 1 passed, and Step 2 was posted to the issue in about a minute.
+Show only matching, sanitized evidence. No live test or cleanup on stage.

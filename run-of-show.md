@@ -9,14 +9,14 @@
 This file is the whole show: talk track, slide changes, prompts, and fallbacks, in presenting order. You don't need presenter view or any other file on stage.
 
 - **🖥️ Purple banners** tell you which slide to put on screen, when, and whether to switch to the Copilot app.
-- **The quoted block under each banner is that slide's speaker notes**, word for word as they appear in both decks. Each one runs in order: **SAY** (talk track), **DO** (what to click, paste, or check), and **CLOCK** (time checks and hard stops).
+- **The quoted block under each banner is the source for that slide's speaker notes.** Follow **SAY** (talk track), **DO** (what to click, paste, or check), and **CLOCK** (hard stops). Use the presenter Bento deck for this revision; check PowerPoint parity before presenting from it.
 - **Everything you paste or run is in a code block.** On GitHub, hover the block and click its copy button. Replace any `<placeholder>` before you send.
 - **"More detail" sections** are collapsed preparation notes. They are not in the deck notes.
 - **To change the speaker notes, edit them here**, then run `python3 build/sync-notes.py` to copy them into both decks. Don't edit notes in PowerPoint; the next sync overwrites them. See [build/README.md](build/README.md).
 
 ## The smaller scenario
 
-Build *Copilot app Cleared for Takeoff* (working title), a **15–20-minute learner exercise** with exactly **three graded steps**, inside Tailspin Toys. This is a small slice inspired by the [Dev Days Copilot app lab](https://github-samples.github.io/copilot-workshops/real-world-development/app/), not a conversion of that whole workshop.
+Build *Copilot app Cleared for Takeoff* (working title), a **30–60-minute learner exercise** with **three steps in one issue**. The 60-minute presenter walkthrough shows how to author it, not a timed learner run. The scenario comes from the [Dev Days Copilot app lab](https://github-samples.github.io/copilot-workshops/real-world-development/app/).
 
 A new Tailspin Toys teammate prepares Copilot to work consistently in the repository: add one repository instruction, customize one reusable skill, and create one report-only QA agent. Tailspin provides context, not an application feature to implement.
 
@@ -24,13 +24,13 @@ A new Tailspin Toys teammate prepares Copilot to work consistently in the reposi
 - **Default repository:** `copilot-app-cleared-for-takeoff`
 - **Learner copy:** `skills-copilot-app-cleared-for-takeoff`
 
-| Required learner step | Artifact | What validation can observe |
+| Learner step | Artifact | Required phrase in that file |
 | --- | --- | --- |
-| 1. Add a TypeScript documentation convention | `.github/copilot-instructions.md` | A new, clearly delimited workshop section requires TSDoc for new or changed exported TypeScript functions, preserving existing instructions. |
-| 2. Make quality reporting consistent | `.github/skills/quality-checks/SKILL.md` | The existing skill preserves its frontmatter and gains a reporting contract: command, passed/failed/blocked status, evidence, and reason for any failure or blocked check; no invented results. |
-| 3. Define a report-only QA agent | `.github/agents/qa.agent.md` | Valid name/description frontmatter and instructions to report requirements with evidence, ask before implementation changes, and never commit or open PRs. |
+| 1. Add a TypeScript documentation convention | `.github/copilot-instructions.md` | `TSDoc for exported functions` |
+| 2. Make quality reporting consistent | `.github/skills/quality-checks/SKILL.md` | `Evidence for each check` |
+| 3. Define a report-only QA agent | `.github/agents/qa.agent.md` | `Report only; do not commit` |
 
-Validate artifact requirements, not whether a learner actually invoked Copilot, a mode, a skill, or an agent. Checking written instructions does not prove future model compliance. Do not accept file existence alone. No filtering feature, app installation, database, browser tooling, or feature merge is required.
+Grade the file and phrase, not the quality of the policy. People review meaning, preserved instructions, frontmatter and examples. Neither check proves a learner invoked Copilot or that a model will follow instructions. No filtering feature, app installation, database, browser tooling, or feature merge is required.
 
 **Demonstrate:** the one orchestrator agent, all four phase skills, the approval gates, one review/fix/re-review loop, and the publish authorization boundary. **Show but do not run** the fifth skill, `/github-skills-orchestrate`, during the recap. Filtering, local modes, Agent Merge, and MCP are brief extensions, not additional live demos. The browser canvas preview in Prompt 3a is optional and stays within the review time box.
 
@@ -45,7 +45,7 @@ Content ends at **0:45**. The **0:45–0:50 flex buffer** absorbs overruns; if i
 | 0:00–0:06 | 6 | Stage: plugin, install, scenario, agent and skills | Slides 1–8 | Install demo 60 seconds at most, or skip it. |
 | 0:06–0:12 | 6 | Phase I: outline and Gate 1 | Slide 9, then quick chat | **0:12:** saved `fallback/exercise-outline.md`. |
 | 0:12–0:16 | 4 | Hand-off Authorization and project session | Stay on slide 9; quick chat | **0:16:** rehearsal project at `00-idea`. |
-| 0:16–0:27 | 11 | Phase II: bootstrap and one fail-to-pass check | Slide 10, then project session | **0:19:** stop waiting; use rehearsal `02-bootstrapped`. |
+| 0:16–0:27 | 11 | Phase II: Bootstrap and a saved or illustrative feedback loop | Slide 10, then project session | **0:19:** stop waiting; use rehearsal `02-bootstrapped`. |
 | 0:27–0:35 | 8 | Phase III: report-only review and one approved fix | Slide 11, then project session | **0:30:** saved review. **0:35:** no more rounds. |
 | 0:35–0:41 | 6 | Phase IV: readiness, no publication | Slide 12, then project session | **0:38:** saved readiness report. |
 | 0:41–0:45 | 4 | Recap: fifth skill shown, not run | Slide 13 | Content ends at 0:45. |
@@ -59,10 +59,11 @@ Finish the [pre-stage checklist](demo-prestage-checklist.md) first. On stage, fi
 | Placeholder | Replace with |
 | --- | --- |
 | `<workshop-repo>` | The **absolute** path of your clone of this repository. A quick chat has no working directory, so a relative path will not work. |
-| `<you>` | The authorized demo owner for the private authoring repository. |
+| `<you>` | Your authenticated handle or an explicitly selected, permitted organization. Never `github`, `skills` or another person. |
 | `<paste the approved outline artifact>` | The whole outline block returned after Gate 1. |
 | `<finding-id>` | The real review finding you choose to fix. |
-| `<demo-owner>/<approved-name>` | The publication target to show, but not authorize, in Prompt 4b. |
+| `<demo-owner>/<approved-name>` | The exact build target from Gate 1, then the existing **source** in Prompt 4b. |
+| `<commit-sha>` | The full local commit ID after inspecting the files and history to push. |
 
 Install the plugin from the Copilot app's Plugins page, or from the CLI:
 
@@ -82,7 +83,7 @@ Confirm the install:
 copilot plugin list
 ```
 
-Confirm the installed release, agent availability, slash commands, and mode/model controls in rehearsal. Do not depend on an old release number or unreleased local changes. `@github-skills-orchestrator` is the **agent**; the slash commands are **skills**. These prompts use the skill names introduced in gh-skills-builder 3.0.0, so install release 3.0.0 or later; earlier releases use different skill names (see "Migrating to 3.0" in the [plugin README](https://github.com/arilivigni/gh-skills-builder#whats-included)).
+Rehearse with [gh-skills-builder v3.1.1](https://github.com/arilivigni/gh-skills-builder/releases/tag/v3.1.1). Check the installed version and commands, not just the marketplace listing. See the [plugin README](https://github.com/arilivigni/gh-skills-builder#readme) and [installation guide](https://github.com/arilivigni/gh-skills-builder#installation). `@github-skills-orchestrator` is the **agent**; the slash commands are **skills**.
 
 Use **one quick chat** for Prompt 1, Gate 1, and Hand-off Authorization. Then use **one project session** for Prompts 2–4.
 
@@ -103,12 +104,13 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 
 | Approval | When | What it approves | Side effect |
 | --- | --- | --- | --- |
-| Gate 1 | 0:06–0:12 | The outline and the exercise identity | None |
-| **Hand-off Authorization** | 0:12–0:16 | Running `handoff.sh` once | Private authoring repo, starter commit, and push |
+| Gate 1 | 0:06–0:12 | Scope, identity, grading, build owner and intended destination | None |
+| **Hand-off Authorization** | 0:12–0:16 | Running `handoff.sh` once | Local starter commit only |
+| Bootstrap 2a / 2b | 0:16–0:27 | Approve the named empty private target and protections; separately approve the exact commit | Remote creation, then protected first push |
 | Gate 2 | By 0:27 | Accepting the build before review | None |
 | Fix round (Prompt 3b) | 0:30–0:35 | One targeted fix for one real finding | Edits in the authoring repo |
 | Gate 3 | By 0:35 | No known release blockers; prepare readiness only | None |
-| Publication (Prompt 4b) | 0:35–0:41 | A public template at a named owner/repository | **Never given on stage** |
+| Gate 4 | 0:35–0:41 | Exact transfer or public release in place. Prompt 4b is only a plan. | **Never given on stage** |
 
 ## 0:00–0:06 · Set the stage (slides 1–8)
 
@@ -123,7 +125,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 >
 > **SAY:** Welcome! I'm Ari LiVigni, Sr. Learning Advocate and Agentic AI Engineer at GitHub. In the next 60 minutes we'll turn one small idea into a self-paced, hands-on GitHub Skills exercise, using the GitHub Copilot app and the gh-skills-builder plugin.
 >
-> **SAY:** The exercise's working title is Copilot app Cleared for Takeoff: a 15–20-minute Copilot quick-start inside Tailspin Toys, with three graded steps. Most of this session is live. The slides set the stage, then we build it in the Copilot app and see all four builder phases: outline, bootstrap, review, and publish.
+> **SAY:** Our three-step exercise is called Copilot app Cleared for Takeoff. A learner would spend 30–60 minutes on it. Today we’ll spend our hour building it, from the first outline through Bootstrap, Review and a publication plan.
 >
 > **DO:** Before you start talking, have the Copilot app open with a new quick chat ready (Interactive, Auto → Intelligence) and the rehearsal project already added as a fallback.
 >
@@ -140,9 +142,9 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 
 > **0:00–0:01 · Slide 2 of 14 · Our 60-minute flight plan**
 >
-> **SAY:** Here's our flight plan. Six minutes to get oriented. Then we outline the exercise and hand it off to a private repo, bootstrap it into real files, review it, and get it ready to publish. We recap by 0:45, and Q&A starts by 0:50.
+> **SAY:** Six minutes to get oriented. Then we outline the exercise, stage Tailspin locally, and let Bootstrap handle the files and the first push. We review the result and plan a release. We recap by 0:45, and Q&A starts by 0:50.
 >
-> **SAY:** It's mostly live, so I saved a checkpoint for every phase. If something runs slow, I'll switch to the checkpoint and tell you. You'll still see every step.
+> **SAY:** If I switch to rehearsal material, I'll tell you. We'll look at saved evidence or a clearly labeled example rather than run a test on stage.
 >
 > **DO:** Nothing to paste. Point at each row as you name it; don't read the times aloud.
 >
@@ -206,7 +208,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 > copilot plugin marketplace add github/awesome-copilot
 > ```
 >
-> **DO:** Confirm the install:
+> **DO:** Confirm the install. This walkthrough uses gh-skills-builder v3.1.1. Check for one orchestrator agent and all five skills:
 >
 > ```bash
 > copilot plugin list
@@ -221,7 +223,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 
 - In an interactive CLI session: `/plugin install gh-skills-builder@awesome-copilot`.
 - VS Code: search Extensions for `@agentPlugins`, or run **Chat: Plugins** from the Command Palette.
-- The marketplace listing is pinned to a release. New local or unreleased skill changes are not available from that listing.
+- The marketplace listing pins a source commit. Verify the installed version rather than assuming it tracks `main` or a release tag.
 - Sources: [Install a plugin](https://github.com/github/awesome-copilot#install-a-plugin) and the [gh-skills-builder listing](https://awesome-copilot.github.com/plugin/gh-skills-builder/).
 
 </details>
@@ -235,7 +237,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 
 > **0:03–0:04 · Slide 5 of 14 · Today's scenario: Tailspin Toys**
 >
-> **SAY:** Here's what we'll build: Copilot app Cleared for Takeoff, a 15–20-minute Copilot quick-start inside Tailspin Toys. Tailspin is a real, MIT-licensed sample app. Here it's starter code, not a feature to build.
+> **SAY:** Tailspin Toys is a real, MIT-licensed sample app. Imagine a new teammate’s first day. We’ll give them three ways to practise the team’s conventions in a single issue.
 >
 > **SAY:** The learner practices three habits, one graded step each. First, add a TSDoc convention to the repository instructions. Second, give the existing quality-checks skill a consistent, evidence-based report format. Third, create a report-only QA agent.
 >
@@ -309,7 +311,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 
 > **0:05–0:06 · Slide 8 of 14 · From idea to exercise.**
 >
-> **SAY:** Four phases, each ending at a human gate. Gate 1: approve the outline before anything is generated. Gate 2: accept the build before it's reviewed. Gate 3: after the review, choose fixes or sign off. And actually publishing needs its own, separate authorization.
+> **SAY:** Gate 1 approves the design. During Bootstrap we decide separately about creating a remote and pushing. Gate 2 accepts the build for review. At Gate 3 we sign off only when no blockers remain. Gate 4 would authorize a particular release or transfer. We stop before it.
 >
 > **SAY:** These gates are instructions the agent follows, not a permission system. That's why I'll say every approval out loud and check what the agent did.
 >
@@ -336,7 +338,13 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 >
 > ```text
 > @github-skills-orchestrator Use /github-skills-outline to design a
-> 15–20-minute GitHub Skills exercise for a new Tailspin Toys teammate.
+> 30–60-minute GitHub Skills exercise for a new Tailspin Toys teammate.
+> Use your bundled interview and outline template. Ask numbered questions
+> with recommended answers for unresolved choices. No external interview
+> skill is needed. Use one issue, an easy first win and at most five steps;
+> for this workshop use exactly three. Ask about the build owner, destination,
+> private local-first setup and copyright holder. Do not check availability,
+> write files or create anything.
 >
 > Keep exactly three graded learner steps:
 > 1. Add a clearly delimited workshop section to .github/copilot-instructions.md
@@ -349,10 +357,15 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 >    reports requirements with evidence, asks before implementation changes, and
 >    never commits or opens PRs.
 >
-> For each step include a short Theory block, one Activity, success criteria, a
-> repository-observable validation signal, and useful failure feedback. Validate
-> the content of learner artifacts, not just file existence. Do not claim
-> Actions can prove which local app mode or agent was used.
+> For each step include meaningful Theory, references, an Activity ending
+> in a push to main touching its file, and recovery advice. Teach these
+> literal phrases in order and name the expected file and phrase in feedback:
+> 1. TSDoc for exported functions
+> 2. Evidence for each check
+> 3. Report only; do not commit
+> Grade only file presence and its required phrase using supported actions.
+> Mark meaning, preservation, frontmatter and behavior ungraded for human
+> review. No custom graders or exceptions. Include fail and pass examples.
 >
 > This is a small slice of the Dev Days Copilot app scenario, not a conversion
 > of the full lab. Do not add filtering, application changes, dependency
@@ -372,25 +385,27 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 >
 > **SAY:** While it generates: every step gets a short Theory block, one Activity, success criteria, a validation signal the repository can observe, and useful feedback for when the learner gets it wrong.
 >
-> **SAY:** Ask the room: what would prove the learner changed the reporting contract, rather than merely created a file? A file-exists check isn't evidence. The check has to read what the learner wrote.
+> **SAY:** The interview is built in. The quality skill already exists. What would a file check tell us? Almost nothing. We’ll check for a new heading and ask a person to read the report format underneath it.
 >
-> **SAY:** And be honest about the limits. Actions can check what the learner wrote. It can't see which app mode or agent they used, and it can't prove how the model will behave later.
+> **SAY:** Actions can find a phrase in a file. It can't tell us if the rule is useful, which app mode the learner chose or how the model will behave.
 >
-> **DO:** Read the proposed title and three repository-name candidates aloud and take a vote: 30 seconds at most. If the room can't decide, keep the rehearsed default. Send Gate 1 once. If the room chose a different title or name, edit both in the message first:
+> **DO:** Vote on the title and three candidate names for at most 30 seconds. Default to `copilot-app-cleared-for-takeoff`, learner copy `skills-copilot-app-cleared-for-takeoff`. Replace `<you>` with your handle or permitted organization, not another person, `github` or `skills`. Adjust the name and intended destination if needed before sending Gate 1:
 >
 > ```text
 > Approved. Use "Copilot app Cleared for Takeoff" and repository name
-> copilot-app-cleared-for-takeoff. Keep exactly the three approved learner
-> steps. Return the complete outline artifact in one Markdown code block,
+> copilot-app-cleared-for-takeoff. I approve the three steps and their file
+> and phrase checks, build owner <you>, local-first design and intended
+> private same-name transfer to skills. This grants no remote permissions.
+> Return the complete outline artifact in one Markdown code block,
 > including the title, Repository name, and Learner copy header. Do not create a
 > repository or claim to have saved a file.
 > ```
 >
-> **SAY:** Gate 1 approves the idea and the name. It creates nothing: no repo, no files.
+> **SAY:** Gate 1 approves the design, the name, who will build it, and where it might go. It creates nothing. Our authoring account isn’t the future destination.
 >
 > **DO:** Check that the returned block starts with the approved title, then `Repository name:`, then `Learner copy:`. Copy the whole block. It isn't saved anywhere yet; you'll paste it into the project session.
 >
-> **CLOCK:** Hard stop 0:12. If the outline isn't finished, open the saved `fallback/exercise-outline.md`, say it's from rehearsal, and match its identity header to the target repo. Don't spend the workshop waiting for the outline.
+> **CLOCK:** Hard stop 0:12. If needed, open `fallback/exercise-outline.md`. Label the included example as illustrative. Fill in the owner and license details, match the identity, and obtain Gate 1 before using it.
 
 <!-- /speaker-notes -->
 
@@ -403,17 +418,16 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 
 > **0:12–0:16 · Still slide 9 · Hand-off Authorization**
 >
-> **SAY:** Gate 1 approved the idea and created nothing. Now I give a separate approval, the Hand-off Authorization. It lets the agent run one existing script, once, to create one private authoring repo. Publishing a public template is a different gate, much later.
+> **SAY:** Hand-off Authorization lets the agent stage Tailspin locally once. Both command forms download the starter and write a local commit. Neither creates a GitHub repository or pushes.
 >
 > **DO:** **STAY on slide 9; the screen stays on the Copilot app.** In the same quick chat, replace `<workshop-repo>` with the absolute path of your clone of this workshop repo (a quick chat has no working directory), `<you>` with the demo owner, and the repository name if the room chose another. Then send:
 >
 > ```text
 > Hand-off Authorization: I authorize running this existing workshop script once
-> to create my private authoring repository, import the Tailspin starter code,
-> commit, and push. This is not permission to publish a public template or run
-> the exercise lifecycle.
+> to import the Tailspin starter and commit it locally. Do not create a
+> GitHub repository, configure a remote, push or publish.
 >
-> <workshop-repo>/handoff.sh <you> copilot-app-cleared-for-takeoff
+> "<workshop-repo>/handoff.sh" "<you>" "<approved-name>"
 >
 > Show the output and local folder path. Do not create other repositories or
 > files beyond the script's work.
@@ -421,15 +435,15 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 >
 > **DO:** Inspect the command permission request, then approve it out loud. Not every configuration shows one.
 >
-> **SAY:** handoff.sh creates the private repo and imports Tailspin Toys as one MIT starter commit. It keeps the license and supporting files, and drops the upstream issue sources, the issue-seeding and triage workflows, and CODEOWNERS. So when a learner starts, Step 0 opens just one issue: the exercise instructions.
+> **SAY:** The helper keeps the MIT license and removes upstream issue seeding, triage and CODEOWNERS. Step 0 should open just the exercise issue. The owner is a suggestion for Bootstrap, not authorization.
 >
 > **DO:** If the chat can't run commands, run the same authorized command in a terminal, with the same replacements:
 >
 > ```bash
-> <workshop-repo>/handoff.sh <you> copilot-app-cleared-for-takeoff
+> "<workshop-repo>/handoff.sh" "<you>" "<approved-name>"
 > ```
 >
-> **DO:** If a run started, or you're not sure how it ended, check its output, the remote repo, and the local folder before you retry. Never run the script twice at once, never blindly repeat repo creation, and don't delete a partial repo.
+> **DO:** Check the printed folder, starter commit and empty remote list. Inspect any partial local work before retrying; never overwrite or delete it.
 >
 > **DO:** In the Copilot app, choose Add project and pick the folder the script printed. Start a New session on `main`: Interactive, Auto → Balance.
 >
@@ -456,7 +470,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 
 > **0:16–0:27 · Slide 10 of 14 · Bootstrap: make the outline runnable**
 >
-> **SAY:** Phase II, bootstrap, turns the approved outline into a runnable exercise, right here in the private authoring repo. The learner gets a clear entry point with a Copy Exercise badge, issue-driven steps, and checks with useful feedback. Bootstrap doesn't create anything new on GitHub.
+> **SAY:** Bootstrap builds in that local folder. It also owns creating the private repository and pushing the first revision, with separate permission for each. Publish won’t do that work later.
 >
 > **DO:** **SCREEN → Copilot app,** the new project session. Paste Prompt 2, replacing only `<paste the approved outline artifact>` with the whole outline block you copied:
 >
@@ -466,7 +480,11 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 >
 > <paste the approved outline artifact>
 >
-> First save that artifact verbatim to .github/exercise-outline.md. Use its
+> Verify the build owner and directory before writing. Allow only my
+> authenticated handle or an explicitly selected organization with verified
+> creation rights and private visibility allowed. Never github, skills or
+> another person. Stop on ambiguity, collisions or conflicting remotes.
+> Save that artifact verbatim to .github/exercise-outline.md. Use its
 > identity header for the README and Copy Exercise badge. Stop and ask if its
 > repository name differs from this repo.
 >
@@ -483,27 +501,53 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 > other issues. Keep existing Tailspin workflows intact, but do not depend on
 > their checks for exercise progression.
 >
-> Use lightweight artifact checks for all three steps. Do not run or require npm
-> ci, app builds, database setup, Playwright, or application tests. Check
-> frontmatter and required reporting/behavioral instructions with helpful
-> failure feedback, not file-exists or arbitrary whole-file text matching alone.
+> Verify and pin skills/exercise-toolkit v0.9.3 for start-exercise.yml,
+> find-exercise-issue.yml and finish-exercise.yml. Use the template's inline
+> check_step_work with file-exists and skills/action-keyphrase-checker@v1
+> (text-file and keyphrase from the outline). Report each result, fail on
+> failure and gate the transition. No custom checks, app tests or installs.
+> Leave semantics and frontmatter ungraded. Check learner push paths, the
+> template guard and scoped permissions. Stop if a marker already matches.
 >
-> Follow the GitHub Skills workflow contract, use scoped permissions, and
-> inspect workflow event/path interactions. Report what was actually validated
-> and what remains untested. Do not publish or create another repository.
+> Build and validate locally. Show the diff, history, badge, target and
+> outstanding risks. Ask before committing, creating the empty private
+> remote or pushing. If I defer remote setup, record it as pending and
+> return to Bootstrap before Publish. No remote writes yet.
 > ```
 >
-> **DO:** When `.github/exercise-outline.md` appears, show it: the agent's first action saves the outline word for word. Then show the README and Copy Exercise badge, the three step files, the completion material, and how the workflows chain.
+> **DO:** Show `.github/exercise-outline.md`, the README and Copy Exercise badge, three step files, completion material and workflow chain. Compare the changed files to the outline. Approve a local commit only after inspecting its contents.
 >
 > **SAY:** Notice the learner's work stays unsolved. If the agent did the learner's work, every check would pass before anyone started. The Tailspin MIT license and credit stay in place.
 >
 > **CLOCK:** Wait three minutes at most. Hard stop 0:19: if the build isn't ready to inspect, switch to the rehearsal project's `02-bootstrapped` state and say: "This is the same small scope, built during rehearsal."
 >
-> **DO:** Show one fail-to-pass example for step 1, in a separate, disposable learner copy, never the authoring repo. First, the untouched starter fails with a message that says what to fix. Next, add the TSDoc workshop section. Then the check passes and the next step opens.
+> **DO:** Show the next two approvals individually. Only send them for an intended new demo target after preflight. Skip both on rehearsal checkpoints or if remaining local. Replace `<demo-owner>/<approved-name>` with the approved owner and name. For an existing target, stop this new-repo flow; verify admin and push access and request separate reuse approval.
 >
-> **SAY:** That check reads what the learner wrote, which is much stronger than checking that a file exists. But it can't prove how Copilot will behave later.
+> ```text
+> Bootstrap 2a: I approve creating only <demo-owner>/<approved-name> as an
+> empty private repository for main, without initialization or automatic
+> push. Confirm availability and rights first. Verify identity, private
+> visibility, admin and push permissions. Disable Actions and enable template
+> status; verify both. Report the repository ID and URL. Stop before pushing.
+> ```
 >
-> **DO:** If Actions is slow, use the rehearsed learner copy, the saved evidence in `fallback/learner-validation.md`, or a short clip, and say it's saved. Don't run the whole learner journey or install app dependencies live.
+> **DO:** Match the repo ID, owner, visibility and protections to 2a. Review the files and history, then replace `<commit-sha>` with the full approved commit. If any check is uncertain, stop.
+>
+> ```text
+> Bootstrap 2b: I approve connecting only the verified private target
+> <demo-owner>/<approved-name> and pushing <commit-sha> to main once.
+> Recheck its ID, template flag, disabled Actions, badge and branch filters
+> first. Never force-push or replace unrelated remotes. Verify the remote
+> default branch and SHA, enumerate all workflow pages and match the files.
+> Disable each workflow by ID. Only after verifying every workflow is
+> disabled_manually may you re-enable repository Actions on this new source.
+> Recheck all states. If discovery is empty or incomplete, leave Actions off.
+> Report any gaps. No testing, transfer, visibility change or publication.
+> ```
+>
+> **DO:** Show saved smoke evidence only if it matches this revision and these checks. Otherwise open `fallback/learner-validation.md` and say: “This is an illustration, not an Actions run.” No live learner copy, test or cleanup.
+>
+> **SAY:** Imagine a push that adds a comment but not the required heading. The hint is: “Add TSDoc for exported functions to the repository instructions.” With that heading and the new rule, we expect Step 2 to open. Even a heading with no rule could pass; a person must still read it.
 >
 > **DO:** Gate 2, by 0:27. Accept the build only if its evidence supports acceptance:
 >
@@ -512,7 +556,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 > report-only review request next.
 > ```
 >
-> **DO:** If the build has unresolved failures, don't accept it or move it toward publication. Name the remaining problems and switch to the known-good rehearsal build.
+> **DO:** If the build has unresolved failures, don't accept it. Name the problems and switch to a verified rehearsal build, or explain the remaining prompts without sending them.
 >
 > **CLOCK:** Send Gate 2 by 0:27, then go to slide 11.
 
@@ -529,20 +573,25 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 >
 > **SAY:** Phase III is review, and it's a loop: review, fix, review again. The review only reports; it changes nothing. Fixes happen only when I approve them, one at a time.
 >
-> **SAY:** Three questions matter. Does the untouched starter fail? Does correct learner work pass? And is the feedback clear and safe?
+> **SAY:** Read it as a new teammate. Can I tell what to change, how to trigger the next step and what to do if it fails? Review separates Blocking, Important and Advisory findings.
+>
+> **SAY:** Live tests are off by default. They cost Actions minutes and need consent for a named private throwaway under your own handle, never the source or an organization. Record the source ID and approved scope in a manifest outside both repos before creation, then track actual artifacts. Ask before startup and each step.
+>
+> **SAY:** Smoke covers one welcome issue, Step 1 failure, feedback, success and the next step. A test push doesn’t prove startup from a template. Full testing continues through the recap and completion. Offer cleanup of recorded test artifacts only. Keep them unless the owner explicitly approves deletion. We do neither on stage.
 >
 > **DO:** **SCREEN → Copilot app,** same project session, same settings. Paste Prompt 3:
 >
 > ```text
 > @github-skills-orchestrator Use /github-skills-review. Report
-> findings without editing files.
+> findings without editing files. Do a learner pass. Classify findings as
+> Blocking, Important or Advisory. No live tests, copies, writes or cleanup.
 >
 > Check the approved three-step scope, learner clarity and accessibility,
 > workflow safety, and validation reliability. In particular:
 > - The untouched starter must not already pass the three learner checks.
-> - Each correct learner artifact should pass; an incomplete or incorrect
->   artifact should fail with useful feedback. Inspect and, where feasible,
->   exercise those cases.
+> - Inspect each file/phrase check, failure hint and transition. Explain
+>   false positives such as a heading with no policy. Review meaning and
+>   frontmatter manually. Distinguish expected from observed results.
 > - Step 0 must open only the exercise instructions issue and create no other
 >   issues.
 > - No grade should depend on npm, an app build, browser tooling, or proof that
@@ -554,7 +603,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 > no findings are supported, say so; do not invent a finding for the demo.
 > ```
 >
-> **CLOCK:** Hard stop 0:30. If the live review isn't finished, use the saved review in `fallback/review-findings.md`.
+> **CLOCK:** Hard stop 0:30. If the live review isn't finished, use a matching saved review or the discussion prompts in `fallback/review-findings.md`. The included worksheet is not a completed review.
 >
 > **DO:** Prompt 3a is an optional visual pass within the same review time box. It previews the exercise content, not the Tailspin app, and does not replace workflow checks or fresh-copy testing. Skip it if time is tight:
 >
@@ -596,7 +645,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 > I accept the fix round. Re-run the report-only review with the same criteria.
 > ```
 >
-> **DO:** If the live review found nothing to fix, show the labeled rehearsal finding and its before and after from `fallback/fix-and-rereview.md` instead. It must come from this small exercise, not the old filtering scenario.
+> **DO:** If no real finding exists, skip the fix. Show `fallback/fix-and-rereview.md` only if you have a matching rehearsal example. Otherwise explain the approval without sending it. Never sign off an illustrative review.
 >
 > **SAY:** This is the agent reviewing its own work, which isn't the same as an independent review. And report-only is an instruction; it doesn't take away the agent's edit permissions. If the same finding survives two rounds, stop and escalate to a person.
 >
@@ -609,7 +658,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 > release-readiness materials only; do not publish.
 > ```
 >
-> **DO:** If blockers remain, name them honestly and use the reviewed rehearsal build for Phase IV.
+> **DO:** If blockers remain, name them. If a fix changed the approved revision, return to Bootstrap for a separately approved push and review the new revision. Only use Phase IV on an existing, pushed, reviewed build; otherwise discuss the prompts without sending them.
 
 <!-- /speaker-notes -->
 
@@ -622,7 +671,7 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 
 > **0:35–0:41 · Slide 12 of 14 · Publish: prepare first. Authorize separately.**
 >
-> **SAY:** Phase IV, publish, has two halves. First, prepare the handoff: validation evidence, PR copy and release notes, a launch checklist, and known risks. Second, pause for authorization: confirm the exact owner, repository, and visibility before anything is created, pushed, or transferred.
+> **SAY:** Publish starts with an existing, pushed, reviewed repository. First prepare evidence, release notes, a launch checklist and known risks. Then pause. We won’t give Gate 4.
 >
 > **SAY:** Release-ready content isn't permission to publish it. Today we stop at that line.
 >
@@ -631,7 +680,8 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 > ```text
 > @github-skills-orchestrator Use /github-skills-publish for the
 > approved three-step exercise. Read its identity from
-> .github/exercise-outline.md.
+> .github/exercise-outline.md. Verify that the reviewed commit is already
+> pushed. If not, stop and return to Bootstrap. Read-only planning only.
 >
 > Prepare a short readiness report: validation evidence, untested risks, a PR
 > description, brief release notes, and a launch checklist. Clearly separate
@@ -649,18 +699,22 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 >
 > ```text
 > Use /github-skills-publish to show, without executing, a plan for
-> publishing this exercise to <demo-owner>/<approved-name> as a public template.
->
-> Show the exact target, visibility, changes, commands, and readiness blockers.
+> the existing private source <demo-owner>/<approved-name>. Recommend a
+> private same-name transfer to skills. Show permission and collision checks,
+> badge preparation, settings and maintainer handoff. Stop private.
+> Compare transfer to another named organization, explicit public release
+> in place outside skills, and staying private. If already private in skills,
+> show read-only finalization only. No repository creation or initial push.
+> Show the exact target, visibility, changes, commands and readiness blockers.
 > Wait for separate explicit authorization. This message is not authorization to
 > create, push, transfer, change settings, or publish.
 > ```
 >
-> **SAY:** Creating the private repo earlier wasn't permission to publish, transfer, change visibility, push, or create a public template. Publish can create a GitHub repository, but only with an explicit yes for the exact owner, repository, and visibility. Before that, make sure the README badge points at the approved target.
+> **SAY:** A transfer changes the owner. Going public in place changes visibility without changing the owner or name. A contribution to the GitHub Skills organization stays private for the maintainers. Keeping the repo private where it is requires no release.
 >
-> **SAY:** The private authoring repo and the public learner template have different jobs. We end with readiness evidence and a proposed publication plan, not a claim that the live build has been released.
+> **SAY:** Our source is already protected as a template. That doesn’t make it public. The next decision belongs to its owner.
 >
-> **CLOCK:** Hard stop 0:38: if generation isn't finished, show the saved readiness report in `fallback/publish-readiness.md` and its planned commands. End this phase by 0:41.
+> **CLOCK:** Hard stop 0:38: show your rehearsal `fallback/publish-readiness.md` if available. Otherwise walk through Prompt 4b without sending it. End by 0:41.
 
 <!-- /speaker-notes -->
 
@@ -680,14 +734,15 @@ Interactive keeps the presenter in the approval loop; it is not a security bound
 > ```text
 > @github-skills-orchestrator Use /github-skills-orchestrate to
 > coordinate the same three-step Tailspin quick-start. Read the approved outline
-> from .github/exercise-outline.md. Stop after each build for approval; review
+> from .github/exercise-outline.md. Ask before creation or push in Bootstrap.
+> Stop after each build for approval; review
 > without edits; request separate approval for fixes and any publication. Do not
-> expand the scope or publish without explicit authorization.
+> run live tests, clean up, expand scope or publish without separate consent.
 > ```
 >
 > **DO:** **SCREEN → back to slide 13.**
 >
-> **SAY:** Four takeaways. Repeatable: reuse the same authoring loop for any audience. Observable: check what learners wrote, not whether a file exists. Inclusive: review clarity, navigation, and accessibility. Human-led: people approve the decisions and the final release.
+> **SAY:** Four takeaways. Reuse the loop. Grade only what the workflow observes. Read the instructions as a learner. Keep people in charge of approvals.
 >
 > **SAY:** Same lifecycle, different content. An educator could teach a classroom coding convention; an enterprise could onboard teammates to a team policy. The outline and review skills work for other tutorials too; bootstrap targets the GitHub Skills format.
 >
@@ -752,7 +807,7 @@ This time absorbs overruns; it is not for new content. If a phase ran long, fini
 | --- | --- | --- |
 | 0:12 | Outline unfinished | Saved `fallback/exercise-outline.md`, a file rather than a branch; update identity as needed. |
 | 0:16 | Hand-off unfinished | Rehearsal project `00-idea`; inspect partial command state before any retry. |
-| 0:19 | Build not ready to inspect | Rehearsal `02-bootstrapped`; show saved fail/pass evidence from `fallback/learner-validation.md`. |
+| 0:19 | Build not ready to inspect | Rehearsal `02-bootstrapped`; use matching evidence or label `fallback/learner-validation.md` as illustrative. |
 | 0:30 | Review unfinished | `fallback/review-findings.md`; show one genuine rehearsal fix and re-review from `fallback/fix-and-rereview.md`. |
 | 0:35 | Fix round still running | Stop; show `03-reviewed` and state what remains. |
 | 0:38 | Readiness unfinished | `fallback/publish-readiness.md` and `04-publish-ready`; explain unresolved live risks. |

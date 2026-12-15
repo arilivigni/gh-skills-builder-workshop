@@ -1,6 +1,6 @@
 # Demo pre-stage checklist: Tailspin quick-start
 
-Prepare the **three-step** Copilot customization exercise, not the former five-step filtering lab. The presenter session is 60 minutes; the resulting learner exercise is about 15–20 minutes. The [run of show](run-of-show.md) has the hard stops, the speaker notes, and the exact wording of every prompt.
+Prepare the **three-step** Copilot customization exercise, not the former filtering lab. The presenter session is 60 minutes; the learner target is 30–60 minutes in one issue. The [run of show](run-of-show.md) has the hard stops, speaker notes and copyable prompts.
 
 ## Scope lock
 
@@ -14,17 +14,18 @@ Prepare the **three-step** Copilot customization exercise, not the former five-s
 
 - [ ] Confirm the presenting account can create the private demo repo and push workflow files. Check `gh auth status` and repository/org policy; request only the permissions actually needed.
 - [ ] Clone this workshop repo to the presenting machine. In the Hand-off Authorization prompt, replace `<workshop-repo>` with the clone's absolute path; a quick chat has no working directory.
-- [ ] Inspect `handoff.sh`. Rehearse its local `--dry-run` using a fresh destination (it still clones Tailspin, so it needs network), then a separately authorized throwaway remote run. Do not run against a production repo.
+- [ ] Inspect `handoff.sh`. Both forms, including `--dry-run`, fetch Tailspin and commit locally. Use a fresh folder. Confirm `main`, a single commit and no remotes.
 - [ ] Confirm the import preserves the Tailspin MIT license and expected instruction/skill files, and removes the upstream issue sources, issue-seeding and triage automation, and CODEOWNERS as documented.
-- [ ] Expect two harmless leftovers after the hand-off push: Tailspin's own README still mentions its issue-seeding workflow and links the removed CODEOWNERS until Prompt 2 replaces the README, and Tailspin's `run-tests.yml` runs once on the push.
+- [ ] Replace the upstream README during Bootstrap. Review retained Tailspin workflows alongside the exercise workflows; do not let them run on the source.
 - [ ] In **one quick chat**, rehearse Prompt 1, Gate 1, and **Hand-off Authorization**. Confirm actual agent/command availability and any approval UI. Do not promise a dialog that the current configuration does not show.
-- [ ] Rehearse the terminal fallback. If chat execution may already have started, inspect its result and local/remote state before retrying. Never duplicate an in-flight repo creation.
+- [ ] Rehearse the terminal fallback. Inspect any partial local state before retrying. Do not repeat an in-flight command.
 - [ ] Rehearse **Add project**, new session on `main`, Interactive / Auto → Balance, then pasting the full outline artifact into Prompt 2. Budget four minutes for the hand-off, not one.
 - [ ] Keep the intended live repo name available. If it already exists, choose a fresh name and update the outline and commands; do not delete a repo as routine live setup.
 
 ## Build the rehearsal and fallback assets
 
-- [ ] Create a separate rehearsal repo, for example `copilot-app-cleared-for-takeoff-rehearsal`, with the same script. Add it as a project ahead of time.
+- [ ] Stage a local rehearsal folder with the same script. Add it as a project. Verify the authenticated owner or explicitly selected organization; never `github`, `skills` or another person. Check organization creation and visibility policy; for reuse require explicit approval, admin and push rights.
+- [ ] For a new target, rehearse Bootstrap 2a (approved empty private repo, no auto-push; verify ID, permissions, Actions off and template on), then 2b (approved commit on `main`). Check badge, branch, SHA and complete workflow inventory. Disable every source workflow by ID before restoring Actions. Leave Actions off on uncertainty. If local-only, defer Publish.
 - [ ] Inspect the actual starter files before generating checks. Existing instructions or quality skill text must not accidentally satisfy the new learner criteria without a change.
 - [ ] Run Prompts 1–4 against the three-step scope. Save the approved outline block, with title, `Repository name:`, and `Learner copy:`, as `fallback/exercise-outline.md` in your clone of this repo. This is a **file, not a branch**.
 - [ ] Capture the following checkpoint branches in the rehearsal repo. Keep evidence files separately accessible; a branch alone does not preserve chat output or a live workflow result.
@@ -40,23 +41,19 @@ Prepare the **three-step** Copilot customization exercise, not the former five-s
 - [ ] Rehearse optional Prompt 3a: the browser canvas shows the full README, all numbered steps in numeric order, and completion material with working navigation and local images, without changing exercise files or uploading private content. Check that temporary preview files stay outside the repo and any server binds only to loopback. Leave the rehearsal project's canvas open as the fallback if the live one is unavailable or slow.
 - [ ] Decide before presenting what Prompt 3a replaces. If it runs live, show the saved fix from `fallback/fix-and-rereview.md` instead of a live Prompt 3b fix round, so Phase III still ends by 0:35.
 - [ ] Save `fallback/publish-readiness.md` with checks performed, risks, PR description, release notes, launch checklist, and unexecuted publication plan.
-- [ ] Save `fallback/learner-validation.md` with a baseline-fail/correct-change-pass example and links or captured output identifying the tested revision and learner copy. Keep that copy separate from the authoring template.
-- [ ] Pre-stage the learner copies for the Phase II fail-to-pass demo. The live authoring repo never becomes a template on stage, so these must come from the rehearsal build:
-  1. In the rehearsal repo, turn on **Settings → Template repository**. It can stay private.
-  2. Use **Use this template** to create two learner copies, one for the live demo and one as a backup. Wait for each Step 0 issue to open.
-  3. In both copies, trigger a failing Step 1 run, for example with an incomplete `.github/copilot-instructions.md` edit, so the feedback comment is visible. Confirm the trigger in the generated step 1 workflow.
-  4. Complete Step 1 in the backup copy only; it becomes the passed-state fallback. A copy can pass Step 1 only once, so don't rehearse the pass in the live copy.
-  5. Save the correct TSDoc workshop section where you can paste it on stage.
+- [ ] Use the [illustrative feedback example](fallback/learner-validation.md) unless you have matching evidence. Keep private links, test manifests and logs outside this public repository. Never treat the prior custom-grader rehearsal as current.
+- [ ] Optional rehearsal only: follow the [testing guide](https://github.com/arilivigni/gh-skills-builder/blob/v3.1.1/skills/github-skills-review/references/testing-guide.md). Confirm Actions costs, mode and a named private personal throwaway, never an organization or source. Record protected source ID and scope outside both repos before creation. Track actual artifacts. Get consent before startup and before each step.
+- [ ] Record revision, trigger, one welcome issue, Step 1 negative example, feedback, correction and transition. A test-only trigger is not proof of template startup. Full mode also covers later steps, recap and completion. Offer cleanup only for recorded test artifacts; keep by default. Do not test or delete on stage.
 
 ## Validate the learner path before presenting
 
-- [ ] Run the generated artifact validators without application dependency installs. Do not substitute an app test suite for the three learner checks.
-- [ ] For each step, check untouched starter, incomplete/incorrect work, and correct work. Verify clear failure feedback, preservation of existing content/frontmatter, and appropriate progression.
+- [ ] Inspect toolkit `v0.9.3` start/find/finish and inline `check_step_work`. Only grade file presence and the specified keyphrase. No custom validators or app dependency installs.
+- [ ] Compare the starter, a missing phrase and a matching phrase. Review the following requirements manually, including examples that contain the phrase but are wrong.
 - [ ] Check that the completed step 1 convention is scoped to new/changed exported TypeScript functions, not arbitrary comments.
 - [ ] Check that step 2 requires command, status, evidence, and reasons for failed/blocked checks, and never presents fabricated results as observed.
 - [ ] Check step 3 frontmatter plus evidence reporting, asking before implementation changes, and no commits/PRs. Do not describe policy text as proof of actual model behavior.
 - [ ] Check least-privilege permissions, event/path filters, and interactions with retained Tailspin workflows. Exercise progression must not require unrelated app CI to finish.
-- [ ] Separately authorize a throwaway template publication during rehearsal, then create a fresh learner copy with Copy Exercise. Confirm Step 0 opens only the normal exercise issue, each step advances, and completion works. Record actual evidence; do not mark this done from local inspection alone.
+- [ ] Treat actual Copy Exercise startup as unverified unless separately observed. A local inspection or a scripted push is insufficient. Rehearse a plan only: private transfer to `skills`, another organization, public in place outside `skills`, or keep private.
 - [ ] Check MIT attribution and README identity/badge consistency. Do not publish a template with the learner solutions already present.
 
 ## Time and recordings
@@ -69,7 +66,7 @@ Prepare the **three-step** Copilot customization exercise, not the former five-s
 ## Day before
 
 - [ ] Install/enable the plugin from [gh.io/gh-skills-builder](https://gh.io/gh-skills-builder). CLI: `copilot plugin install gh-skills-builder@awesome-copilot`; if necessary register `copilot plugin marketplace add github/awesome-copilot` first.
-- [ ] Record and rehearse the installed release, which must be 3.0.0 or later so the `github-skills-*` skill names in the prompts resolve. Marketplace availability is not the same as unreleased local changes.
+- [ ] Record and rehearse the installed release against the v3.1.1 walkthrough. Confirm the installed capabilities rather than assuming a marketplace entry is current.
 - [ ] Confirm one agent and five skill commands: `/github-skills-orchestrate`, `/github-skills-outline`, `/github-skills-bootstrap`, `/github-skills-review`, `/github-skills-publish`. Rehearse actual app UI rather than assuming quick-chat tools or Auto tiers are available.
 - [ ] Rehearse the install demonstration in at most 60 seconds, or plan to skip it. Attendees can install later; their setup is not a dependency for the presenter demo.
 - [ ] Verify Interactive settings; prefer Auto → Intelligence for the quick chat and Auto → Balance for the project session, where available.
@@ -81,7 +78,7 @@ Prepare the **three-step** Copilot customization exercise, not the former five-s
 - [ ] Confirm auth, network, venue QR/link access, and backup connection. Do not expose tokens on screen.
 - [ ] Put the chosen deck on the shared screen, and open the [run of show](run-of-show.md) on GitHub on your own display so its prompts have copy buttons. You don't need presenter view.
 - [ ] Start a fresh quick chat. Keep the pre-added rehearsal project available and a terminal ready as the command fallback.
-- [ ] Open the live learner copy at its failing Step 1 feedback, the passed backup copy, and the saved baseline-fail/correct-change-pass evidence. Keep the TSDoc section ready to paste.
+- [ ] Open matching saved evidence or the labeled Step 1 illustration. Close all mutation and cleanup dialogs.
 - [ ] Keep the rehearsal project's browser canvas open as the Prompt 3a fallback.
 - [ ] Open all fallback Markdown files and verify they describe the three-step quick-start. Match identity headers when using a different repo.
 - [ ] Copy all clips and reports to local disk, not a network/cloud-only location. Test-play every clip with the actual display/audio. If any is unavailable, choose the matching saved evidence beforehand; repo branches alone do not replace an offline Actions result.
@@ -90,7 +87,7 @@ Prepare the **three-step** Copilot customization exercise, not the former five-s
 
 ## Safety and honesty
 
-- Private authoring repo creation requires **Hand-off Authorization**, separate from Gate 1.
+- Hand-off Authorization is local only. Bootstrap needs separate creation and push approvals.
 - Public template publication, transfer, visibility changes, and merges are not authorized by a request to show their plan.
 - Never claim generation succeeded, blockers were cleared, or fresh-copy tests passed without evidence.
 - Stop live generation at the time boxes and disclose rehearsal fallbacks. Do not delete, overwrite, or force-switch a dirty live build to rescue the schedule.

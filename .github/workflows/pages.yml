@@ -7,6 +7,7 @@ on:
       - "site/**"
       - "run-of-show.md"
       - "handoff.sh"
+      - "build/test_handoff.py"
       - "build/sync-site.py"
       - "build/test_sync_site.py"
       - "build/test_public_content.py"
@@ -16,6 +17,7 @@ on:
       - "site/**"
       - "run-of-show.md"
       - "handoff.sh"
+      - "build/test_handoff.py"
       - "build/sync-site.py"
       - "build/test_sync_site.py"
       - "build/test_public_content.py"
@@ -34,6 +36,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Check both local starter commands
+        run: python3 -m unittest discover -s build -p "test_handoff.py"
       - name: Test the prompt sync
         run: python3 -m unittest discover -s build -p "test_sync_site.py"
       - name: Check public content and trailer assets

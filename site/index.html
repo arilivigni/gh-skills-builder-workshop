@@ -106,7 +106,7 @@
             <p class="kicker">Live workshop · 60 minutes</p>
             <h1 id="hero-title">Turn any idea into a Hands-on GitHub Exercise</h1>
             <p class="lede">GitHub Copilot app/CLI and the <strong>gh-skills-builder</strong> plugin.</p>
-            <p>Watch one idea become <em>Copilot app Cleared for Takeoff</em> (working title), a 15–20-minute GitHub Skills exercise built on Tailspin Toys. Every prompt from the session is on this page, so you can replay it yourself.</p>
+            <p>Turn a new teammate’s first day at Tailspin Toys into <em>Copilot app Cleared for Takeoff</em>. Follow the slides and copy the prompts to build your own three-step GitHub Skills exercise.</p>
             <div class="cta-row">
               <a class="btn btn-primary" href="slides/gh-skills-builder-workshop.bento.html" target="_blank" rel="noopener">View the slides <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
               <a class="btn btn-ghost" href="https://gh.io/gh-skills-builder">Get the plugin</a>
@@ -134,7 +134,7 @@
     <section class="section section-alt" id="trailer" aria-labelledby="trailer-title">
       <div class="wrap">
         <h2 id="trailer-title">See what you can build in two minutes</h2>
-        <p class="section-lede" id="trailer-description">A quick tour of the workshop: practical Copilot habits, meaningful learner feedback, and human decisions at every stage. Narrated with a locally generated AI voice.</p>
+        <p class="section-lede" id="trailer-description">A tour of the previous edition, narrated with a locally generated AI voice. Use the <a href="#prompts">v3.1.1 prompts</a> for the current setup and approvals.</p>
         <video class="trailer-video" controls playsinline preload="metadata" width="1920" height="1080"
           poster="assets/video/gh-skills-builder-workshop-trailer-poster.jpg"
           aria-labelledby="trailer-title" aria-describedby="trailer-description">
@@ -227,7 +227,7 @@
           <p class="code-label">Confirm the install</p>
           <pre><code><!-- prompt:plugin-list -->copilot plugin list<!-- /prompt --></code></pre>
         </div>
-        <p class="note"><code>@github-skills-orchestrator</code> is the <strong>agent</strong>; the slash commands are <strong>skills</strong>. Install gh-skills-builder <strong>3.0.0 or later</strong>: earlier releases use different skill names than the prompts on this page.</p>
+        <p class="note">This walkthrough uses <strong>gh-skills-builder v3.1.1</strong>. Check your installed version against the <a href="https://github.com/arilivigni/gh-skills-builder#installation">installation guide</a>. <code>@github-skills-orchestrator</code> is the <strong>agent</strong>; the five slash commands are <strong>skills</strong>.</p>
       </div>
     </section>
 
@@ -237,8 +237,8 @@
         <p class="section-lede">Mostly live. Checkpoints protect the demo: every live segment has a hard stop and a rehearsed fallback.</p>
         <ol class="timeline">
           <li><span class="time">00–06</span><div><h3>Get oriented</h3><p>Plugins, installation, and the quick-start scenario.</p></div></li>
-          <li><span class="time">06–16</span><div><h3>Outline + hand-off</h3><p>Three learner steps, a name, and a private repo. <code>/github-skills-outline</code>, then <code>handoff.sh</code>.</p></div></li>
-          <li><span class="time">16–27</span><div><h3>Bootstrap</h3><p>From outline to files, plus one fail-to-pass check. <code>/github-skills-bootstrap</code></p></div></li>
+          <li><span class="time">06–16</span><div><h3>Outline + hand-off</h3><p>Approve three steps, then stage the starter locally. <code>/github-skills-outline</code>, then <code>handoff.sh</code>.</p></div></li>
+          <li><span class="time">16–27</span><div><h3>Bootstrap</h3><p>Build locally, approve remote setup and inspect a feedback example. <code>/github-skills-bootstrap</code></p></div></li>
           <li><span class="time">27–35</span><div><h3>Review</h3><p>Report findings, approve one fix, review again. <code>/github-skills-review</code></p></div></li>
           <li><span class="time">35–41</span><div><h3>Publish readiness</h3><p>Evidence and a launch plan, without publishing. <code>/github-skills-publish</code></p></div></li>
           <li><span class="time">41–60</span><div><h3>Recap + Q&amp;A</h3><p>Takeaways by 0:45, with <code>/github-skills-orchestrate</code> shown but not run. A buffer runs 0:45–0:50, and Q&amp;A from 0:50 is protected.</p></div></li>
@@ -249,7 +249,7 @@
     <section class="section section-alt" id="scenario" aria-labelledby="scenario-title">
       <div class="wrap">
         <h2 id="scenario-title">Today's scenario: Tailspin Toys</h2>
-        <p class="section-lede">Build a 15–20-minute Copilot quick-start inside Tailspin Toys.</p>
+        <p class="section-lede">The learner gets one issue and three steps to practise in 30–60 minutes. The workshop shows how to build that experience.</p>
         <div class="grid grid-2">
           <article class="card">
             <span class="badge" aria-hidden="true">1</span>
@@ -268,13 +268,13 @@
             <caption id="steps-caption">The three graded learner steps</caption>
             <thead><tr><th scope="col">Learner step</th><th scope="col">Artifact</th><th scope="col">What validation can observe</th></tr></thead>
             <tbody>
-              <tr><th scope="row">1. Add a TypeScript documentation convention</th><td data-label="Artifact"><code>.github/<wbr>copilot-instructions.md</code></td><td data-label="What validation can observe">A new, clearly delimited workshop section requires TSDoc for new or changed exported TypeScript functions, preserving existing instructions.</td></tr>
-              <tr><th scope="row">2. Make quality reporting consistent</th><td data-label="Artifact"><code>.github/<wbr>skills/<wbr>quality-checks/<wbr>SKILL.md</code></td><td data-label="What validation can observe">The existing skill keeps its frontmatter and gains a reporting contract: command, passed/failed/blocked status, evidence, and the reason for any failed or blocked check. No invented results.</td></tr>
-              <tr><th scope="row">3. Define a report-only QA agent</th><td data-label="Artifact"><code>.github/<wbr>agents/<wbr>qa.agent.md</code></td><td data-label="What validation can observe">Valid name and description frontmatter, plus instructions to report requirements with evidence, ask before implementation changes, and never commit or open PRs.</td></tr>
+              <tr><th scope="row">1. Document exported TypeScript functions</th><td data-label="Artifact"><code>.github/<wbr>copilot-instructions.md</code></td><td data-label="What validation can observe">The file contains <code>TSDoc for exported functions</code>.</td></tr>
+              <tr><th scope="row">2. Make quality reporting consistent</th><td data-label="Artifact"><code>.github/<wbr>skills/<wbr>quality-checks/<wbr>SKILL.md</code></td><td data-label="What validation can observe">The file contains <code>Evidence for each check</code>.</td></tr>
+              <tr><th scope="row">3. Define a report-only QA agent</th><td data-label="Artifact"><code>.github/<wbr>agents/<wbr>qa.agent.md</code></td><td data-label="What validation can observe">The file contains <code>Report only; do not commit</code>.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="note">Validation checks what each learner wrote, not just whether a file exists, and not whether they invoked Copilot.</p>
+        <p class="note">A heading alone can pass a phrase check. People still review the rule, reporting format, frontmatter and existing instructions. These checks cannot prove how Copilot was used or will behave.</p>
       </div>
     </section>
 
@@ -301,7 +301,7 @@
     <section class="section section-alt" id="lifecycle" aria-labelledby="lifecycle-title">
       <div class="wrap">
         <h2 id="lifecycle-title">One agent. Five skills. Four phases.</h2>
-        <p class="section-lede">One coordinator loads the capability needed for each stage. The skills do the work; people decide when to advance.</p>
+        <p class="section-lede">The orchestrator asks for your approval as you move from an idea to a reviewed exercise.</p>
         <figure class="art">
           <picture>
             <source srcset="assets/img/art-agent-skills-light.webp" media="(prefers-color-scheme: light)" data-theme-media="light">
@@ -313,25 +313,25 @@
           <li class="card">
             <span class="phase-num">01</span>
             <h3>Outline</h3>
-            <p>Decide what success looks like: outcome, identity, and what a workflow can actually check.</p>
+            <p>Use the built-in interview to choose an easy first win, the build owner, destination and what each check can prove.</p>
             <code>/github-skills-outline</code>
           </li>
           <li class="card">
             <span class="phase-num">02</span>
             <h3>Bootstrap</h3>
-            <p>Make the outline runnable: README, step files, and workflows in the current repository.</p>
+            <p>Build locally and verify the owner before approving private repository creation and the first push separately.</p>
             <code>/github-skills-bootstrap</code>
           </li>
           <li class="card">
             <span class="phase-num">03</span>
             <h3>Review</h3>
-            <p>Report findings without editing. Approve one fix, then review again.</p>
+            <p>Review from the learner’s perspective without editing. If needed, approve a specific fix through Bootstrap and review again.</p>
             <code>/github-skills-review</code>
           </li>
           <li class="card">
             <span class="phase-num">04</span>
             <h3>Publish</h3>
-            <p>Prepare first. Authorize separately. Release-ready content is not permission to publish it.</p>
+            <p>Plan a transfer or release in place for an existing, pushed, reviewed repository. The workshop stops before authorization.</p>
             <code>/github-skills-publish</code>
           </li>
         </ol>
@@ -357,12 +357,13 @@
             <caption id="approvals-caption">Approvals at a glance: each one grants one thing</caption>
             <thead><tr><th scope="col">Approval</th><th scope="col">When</th><th scope="col">What it approves</th><th scope="col">Side effect</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Gate 1</th><td data-label="When">0:06–0:12</td><td data-label="What it approves">The outline and the exercise identity</td><td data-label="Side effect">None</td></tr>
-              <tr><th scope="row">Hand-off Authorization</th><td data-label="When">0:12–0:16</td><td data-label="What it approves">Running <code>handoff.sh</code> once</td><td data-label="Side effect">Private authoring repo, starter commit, and push</td></tr>
+              <tr><th scope="row">Gate 1</th><td data-label="When">0:06–0:12</td><td data-label="What it approves">Outline, identity, grading, owner and destination</td><td data-label="Side effect">None</td></tr>
+              <tr><th scope="row">Hand-off Authorization</th><td data-label="When">0:12–0:16</td><td data-label="What it approves">Running <code>handoff.sh</code> once</td><td data-label="Side effect">Local starter commit only</td></tr>
+              <tr><th scope="row">Bootstrap 2a / 2b</th><td data-label="When">0:16–0:27</td><td data-label="What it approves">A new private target and protections, then the inspected commit</td><td data-label="Side effect">Remote creation, then first push</td></tr>
               <tr><th scope="row">Gate 2</th><td data-label="When">By 0:27</td><td data-label="What it approves">Accepting the build before review</td><td data-label="Side effect">None</td></tr>
               <tr><th scope="row">Fix round (Prompt 3b)</th><td data-label="When">0:30–0:35</td><td data-label="What it approves">One targeted fix for one real finding</td><td data-label="Side effect">Edits in the authoring repo</td></tr>
               <tr><th scope="row">Gate 3</th><td data-label="When">By 0:35</td><td data-label="What it approves">No known release blockers; prepare readiness only</td><td data-label="Side effect">None</td></tr>
-              <tr><th scope="row">Publication (Prompt 4b)</th><td data-label="When">0:35–0:41</td><td data-label="What it approves">A public template at a named owner/repository</td><td data-label="Side effect"><strong>Never given on stage</strong></td></tr>
+              <tr><th scope="row">Gate 4</th><td data-label="When">0:35–0:41</td><td data-label="What it approves">A specific transfer or release in place, not the plan in Prompt 4b</td><td data-label="Side effect"><strong>Never given on stage</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -372,7 +373,7 @@
     <section class="section" id="prompts" aria-labelledby="prompts-title">
       <div class="wrap">
         <h2 id="prompts-title">Replay the prompts</h2>
-        <p class="section-lede">These are the exact prompts from the session. Copy one, replace each <mark class="ph">&lt;placeholder&gt;</mark>, then send it.</p>
+        <p class="section-lede">Copy one prompt at a time and replace each <mark class="ph">&lt;placeholder&gt;</mark>. Review the result before continuing. Send approvals only for actions you intend to take.</p>
 
         <div class="grid grid-2 guidance">
           <div class="table-wrap" role="region" aria-labelledby="placeholders-caption" tabindex="0">
@@ -381,16 +382,17 @@
               <thead><tr><th scope="col">Placeholder</th><th scope="col">Replace with</th></tr></thead>
               <tbody>
                 <tr><th scope="row"><code>&lt;workshop-repo&gt;</code></th><td>The <strong>absolute</strong> path of the folder that holds <a href="#handoff"><code>handoff.sh</code></a>. A quick chat has no working directory, so a relative path will not work.</td></tr>
-                <tr><th scope="row"><code>&lt;you&gt;</code></th><td>The account or organization that will own the private authoring repository.</td></tr>
+                <tr><th scope="row"><code>&lt;you&gt;</code></th><td>Your authenticated handle or an explicitly permitted organization. Never another person, <code>github</code> or <code>skills</code>.</td></tr>
                 <tr><th scope="row"><code>&lt;paste the approved outline artifact&gt;</code></th><td>The whole outline block returned after Gate 1.</td></tr>
                 <tr><th scope="row"><code>&lt;finding-id&gt;</code></th><td>The real review finding you choose to fix.</td></tr>
-                <tr><th scope="row"><code>&lt;demo-owner&gt;/<wbr>&lt;approved-name&gt;</code></th><td>The publication target to show, but not authorize, in Prompt 4b.</td></tr>
+                <tr><th scope="row"><code>&lt;demo-owner&gt;/<wbr>&lt;approved-name&gt;</code></th><td>The build owner and repository name from Gate 1. This is the source in Prompt 4b, not the destination.</td></tr>
+                <tr><th scope="row"><code>&lt;commit-sha&gt;</code></th><td>The full ID of the local commit you inspected and approved for the first push.</td></tr>
               </tbody>
             </table>
           </div>
           <div class="sessions">
             <h3>Sessions and modes</h3>
-            <p>Use <strong>one quick chat</strong> for Prompt 1, Gate 1, and the Hand-off Authorization. Then use <strong>one project session</strong>, opened on the new repository, for Prompts 2–4.</p>
+            <p>Use <strong>one quick chat</strong> for Prompt 1, Gate 1, and the Hand-off Authorization. Open the printed local folder on <code>main</code> in <strong>one project session</strong> for Prompts 2–4. Paste the entire approved outline into Prompt 2.</p>
             <ul>
               <li>Mode: <strong>Interactive</strong> throughout, so you stay in the approval loop.</li>
               <li>Model: <strong>Auto → Intelligence</strong> for the outline quick chat; <strong>Auto → Balance</strong> for the project session, if those controls are available.</li>
@@ -403,7 +405,13 @@
         <div class="code-block">
           <p class="code-label">Prompt 1 · Create the outline</p>
           <pre><code><!-- prompt:prompt-1 -->@github-skills-orchestrator Use /github-skills-outline to design a
-15–20-minute GitHub Skills exercise for a new Tailspin Toys teammate.
+30–60-minute GitHub Skills exercise for a new Tailspin Toys teammate.
+Use your bundled interview and outline template. Ask numbered questions
+with recommended answers for unresolved choices. No external interview
+skill is needed. Use one issue, an easy first win and at most five steps;
+for this workshop use exactly three. Ask about the build owner, destination,
+private local-first setup and copyright holder. Do not check availability,
+write files or create anything.
 
 Keep exactly three graded learner steps:
 1. Add a clearly delimited workshop section to .github/copilot-instructions.md
@@ -416,10 +424,15 @@ Keep exactly three graded learner steps:
    reports requirements with evidence, asks before implementation changes, and
    never commits or opens PRs.
 
-For each step include a short Theory block, one Activity, success criteria, a
-repository-observable validation signal, and useful failure feedback. Validate
-the content of learner artifacts, not just file existence. Do not claim
-Actions can prove which local app mode or agent was used.
+For each step include meaningful Theory, references, an Activity ending
+in a push to main touching its file, and recovery advice. Teach these
+literal phrases in order and name the expected file and phrase in feedback:
+1. TSDoc for exported functions
+2. Evidence for each check
+3. Report only; do not commit
+Grade only file presence and its required phrase using supported actions.
+Mark meaning, preservation, frontmatter and behavior ungraded for human
+review. No custom graders or exceptions. Include fail and pass examples.
 
 This is a small slice of the Dev Days Copilot app scenario, not a conversion
 of the full lab. Do not add filtering, application changes, dependency
@@ -439,26 +452,27 @@ file has been saved.<!-- /prompt --></code></pre>
         <div class="code-block">
           <p class="code-label">Gate 1 · Approve the outline and identity</p>
           <pre><code><!-- prompt:gate-1 -->Approved. Use "Copilot app Cleared for Takeoff" and repository name
-copilot-app-cleared-for-takeoff. Keep exactly the three approved learner
-steps. Return the complete outline artifact in one Markdown code block,
+copilot-app-cleared-for-takeoff. I approve the three steps and their file
+and phrase checks, build owner <mark class="ph">&lt;you&gt;</mark>, local-first design and intended
+private same-name transfer to skills. This grants no remote permissions.
+Return the complete outline artifact in one Markdown code block,
 including the title, Repository name, and Learner copy header. Do not create a
 repository or claim to have saved a file.<!-- /prompt --></code></pre>
         </div>
         <div class="code-block">
-          <p class="code-label">Hand-off Authorization · Create the private authoring repo</p>
+          <p class="code-label">Hand-off Authorization · Stage Tailspin locally once</p>
           <pre><code><!-- prompt:handoff -->Hand-off Authorization: I authorize running this existing workshop script once
-to create my private authoring repository, import the Tailspin starter code,
-commit, and push. This is not permission to publish a public template or run
-the exercise lifecycle.
+to import the Tailspin starter and commit it locally. Do not create a
+GitHub repository, configure a remote, push or publish.
 
-<mark class="ph">&lt;workshop-repo&gt;</mark>/handoff.sh <mark class="ph">&lt;you&gt;</mark> copilot-app-cleared-for-takeoff
+"<mark class="ph">&lt;workshop-repo&gt;</mark>/handoff.sh" "<mark class="ph">&lt;you&gt;</mark>" "<mark class="ph">&lt;approved-name&gt;</mark>"
 
 Show the output and local folder path. Do not create other repositories or
 files beyond the script's work.<!-- /prompt --></code></pre>
         </div>
         <div class="code-block">
           <p class="code-label">Or run the hand-off yourself in a terminal</p>
-          <pre><code><!-- prompt:handoff-terminal --><mark class="ph">&lt;workshop-repo&gt;</mark>/handoff.sh <mark class="ph">&lt;you&gt;</mark> copilot-app-cleared-for-takeoff<!-- /prompt --></code></pre>
+          <pre><code><!-- prompt:handoff-terminal -->"<mark class="ph">&lt;workshop-repo&gt;</mark>/handoff.sh" "<mark class="ph">&lt;you&gt;</mark>" "<mark class="ph">&lt;approved-name&gt;</mark>"<!-- /prompt --></code></pre>
         </div>
 
         <h3 class="phase-title"><span class="phase-num">02</span> Bootstrap <span class="where">Project session</span></h3>
@@ -469,7 +483,11 @@ files beyond the script's work.<!-- /prompt --></code></pre>
 
 <mark class="ph">&lt;paste the approved outline artifact&gt;</mark>
 
-First save that artifact verbatim to .github/exercise-outline.md. Use its
+Verify the build owner and directory before writing. Allow only my
+authenticated handle or an explicitly selected organization with verified
+creation rights and private visibility allowed. Never github, skills or
+another person. Stop on ambiguity, collisions or conflicting remotes.
+Save that artifact verbatim to .github/exercise-outline.md. Use its
 identity header for the README and Copy Exercise badge. Stop and ask if its
 repository name differs from this repo.
 
@@ -486,15 +504,42 @@ Step 0 opens the normal exercise instructions issue only; do not seed any
 other issues. Keep existing Tailspin workflows intact, but do not depend on
 their checks for exercise progression.
 
-Use lightweight artifact checks for all three steps. Do not run or require npm
-ci, app builds, database setup, Playwright, or application tests. Check
-frontmatter and required reporting/behavioral instructions with helpful
-failure feedback, not file-exists or arbitrary whole-file text matching alone.
+Verify and pin skills/exercise-toolkit v0.9.3 for start-exercise.yml,
+find-exercise-issue.yml and finish-exercise.yml. Use the template's inline
+check_step_work with file-exists and skills/action-keyphrase-checker@v1
+(text-file and keyphrase from the outline). Report each result, fail on
+failure and gate the transition. No custom checks, app tests or installs.
+Leave semantics and frontmatter ungraded. Check learner push paths, the
+template guard and scoped permissions. Stop if a marker already matches.
 
-Follow the GitHub Skills workflow contract, use scoped permissions, and
-inspect workflow event/path interactions. Report what was actually validated
-and what remains untested. Do not publish or create another repository.<!-- /prompt --></code></pre>
+Build and validate locally. Show the diff, history, badge, target and
+outstanding risks. Ask before committing, creating the empty private
+remote or pushing. If I defer remote setup, record it as pending and
+return to Bootstrap before Publish. No remote writes yet.<!-- /prompt --></code></pre>
         </div>
+        <p>Inspect the files, badge and history before approving a local commit. For a new private repository only, check the proposed owner’s permissions, visibility policy and name availability. If you stay local, skip 2a and 2b and return to Bootstrap before Publish. Never reuse a target without verifying admin and push access and getting separate approval.</p>
+        <div class="code-block">
+          <p class="code-label">Bootstrap 2a · Authorize private creation and protections only</p>
+          <pre><code><!-- prompt:bootstrap-create -->Bootstrap 2a: I approve creating only <mark class="ph">&lt;demo-owner&gt;</mark>/<mark class="ph">&lt;approved-name&gt;</mark> as an
+empty private repository for main, without initialization or automatic
+push. Confirm availability and rights first. Verify identity, private
+visibility, admin and push permissions. Disable Actions and enable template
+status; verify both. Report the repository ID and URL. Stop before pushing.<!-- /prompt --></code></pre>
+        </div>
+        <p>Verify the actual ID, URL, private visibility, template flag and disabled Actions. Stop if anything differs.</p>
+        <div class="code-block">
+          <p class="code-label">Bootstrap 2b · Authorize the inspected revision only</p>
+          <pre><code><!-- prompt:bootstrap-push -->Bootstrap 2b: I approve connecting only the verified private target
+<mark class="ph">&lt;demo-owner&gt;</mark>/<mark class="ph">&lt;approved-name&gt;</mark> and pushing <mark class="ph">&lt;commit-sha&gt;</mark> to main once.
+Recheck its ID, template flag, disabled Actions, badge and branch filters
+first. Never force-push or replace unrelated remotes. Verify the remote
+default branch and SHA, enumerate all workflow pages and match the files.
+Disable each workflow by ID. Only after verifying every workflow is
+disabled_manually may you re-enable repository Actions on this new source.
+Recheck all states. If discovery is empty or incomplete, leave Actions off.
+Report any gaps. No testing, transfer, visibility change or publication.<!-- /prompt --></code></pre>
+        </div>
+        <p class="note"><strong>Illustration, not a test result:</strong> a push without the expected heading should get a hint to add “TSDoc for exported functions” to the instructions. Adding the heading and rule should lead to Step 2.</p>
         <div class="code-block">
           <p class="code-label">Gate 2 · Accept the build</p>
           <pre><code><!-- prompt:gate-2 -->I accept this build round. Do not make more changes. I will send the
@@ -505,14 +550,15 @@ report-only review request next.<!-- /prompt --></code></pre>
         <div class="code-block">
           <p class="code-label">Prompt 3 · Report-only review</p>
           <pre><code><!-- prompt:prompt-3 -->@github-skills-orchestrator Use /github-skills-review. Report
-findings without editing files.
+findings without editing files. Do a learner pass. Classify findings as
+Blocking, Important or Advisory. No live tests, copies, writes or cleanup.
 
 Check the approved three-step scope, learner clarity and accessibility,
 workflow safety, and validation reliability. In particular:
 - The untouched starter must not already pass the three learner checks.
-- Each correct learner artifact should pass; an incomplete or incorrect
-  artifact should fail with useful feedback. Inspect and, where feasible,
-  exercise those cases.
+- Inspect each file/phrase check, failure hint and transition. Explain
+  false positives such as a heading with no policy. Review meaning and
+  frontmatter manually. Distinguish expected from observed results.
 - Step 0 must open only the exercise instructions issue and create no other
   issues.
 - No grade should depend on npm, an app build, browser tooling, or proof that
@@ -544,6 +590,7 @@ Do not run workflows, click Copy Exercise, create repositories, or publish.
 If a source file or browser canvas is unavailable, report it explicitly.<!-- /prompt --></code></pre>
         </div>
         <p>Keep this read-only visual pass within the review time box. It previews the exercise Markdown, not the Tailspin app, and does not replace workflow checks or fresh-copy testing. Skip it if time is tight or the canvas is unavailable.</p>
+        <p class="note"><strong>Optional rehearsal only:</strong> private tests consume Actions minutes. Approve a named disposable copy under your own handle, never the source or an organization. Record artifacts in a separate manifest. Approve startup and each step separately. Smoke covers one welcome issue, Step 1 failure, feedback, success and transition. A test push does not prove template startup. Full mode continues through completion. Keep artifacts by default; cleanup requires explicit approval.</p>
         <div class="code-block">
           <p class="code-label">Prompt 3b (optional) · Approve one fix</p>
           <pre><code><!-- prompt:prompt-3b -->I approve a bootstrap fix round for <mark class="ph">&lt;finding-id&gt;</mark> only. Make the targeted fix
@@ -555,7 +602,7 @@ review again.<!-- /prompt --></code></pre>
           <pre><code><!-- prompt:fix-accept -->I accept the fix round. Re-run the report-only review with the same criteria.<!-- /prompt --></code></pre>
         </div>
         <div class="code-block">
-          <p class="code-label">Gate 3 · Sign off the review</p>
+          <p class="code-label">Gate 3 · Sign off only when no blockers remain</p>
           <pre><code><!-- prompt:gate-3 -->No known release blockers remain in the reviewed build. Prepare
 release-readiness materials only; do not publish.<!-- /prompt --></code></pre>
         </div>
@@ -565,7 +612,8 @@ release-readiness materials only; do not publish.<!-- /prompt --></code></pre>
           <p class="code-label">Prompt 4 · Prepare release readiness</p>
           <pre><code><!-- prompt:prompt-4 -->@github-skills-orchestrator Use /github-skills-publish for the
 approved three-step exercise. Read its identity from
-.github/exercise-outline.md.
+.github/exercise-outline.md. Verify that the reviewed commit is already
+pushed. If not, stop and return to Bootstrap. Read-only planning only.
 
 Prepare a short readiness report: validation evidence, untested risks, a PR
 description, brief release notes, and a launch checklist. Clearly separate
@@ -577,9 +625,13 @@ Stop at the authorization boundary.<!-- /prompt --></code></pre>
         <div class="code-block">
           <p class="code-label">Prompt 4b · Show the publish plan, without authorizing it</p>
           <pre><code><!-- prompt:prompt-4b -->Use /github-skills-publish to show, without executing, a plan for
-publishing this exercise to <mark class="ph">&lt;demo-owner&gt;</mark>/<mark class="ph">&lt;approved-name&gt;</mark> as a public template.
-
-Show the exact target, visibility, changes, commands, and readiness blockers.
+the existing private source <mark class="ph">&lt;demo-owner&gt;</mark>/<mark class="ph">&lt;approved-name&gt;</mark>. Recommend a
+private same-name transfer to skills. Show permission and collision checks,
+badge preparation, settings and maintainer handoff. Stop private.
+Compare transfer to another named organization, explicit public release
+in place outside skills, and staying private. If already private in skills,
+show read-only finalization only. No repository creation or initial push.
+Show the exact target, visibility, changes, commands and readiness blockers.
 Wait for separate explicit authorization. This message is not authorization to
 create, push, transfer, change settings, or publish.<!-- /prompt --></code></pre>
         </div>
@@ -589,9 +641,10 @@ create, push, transfer, change settings, or publish.<!-- /prompt --></code></pre
           <p class="code-label">Orchestrate every phase with the same gates</p>
           <pre><code><!-- prompt:orchestrate -->@github-skills-orchestrator Use /github-skills-orchestrate to
 coordinate the same three-step Tailspin quick-start. Read the approved outline
-from .github/exercise-outline.md. Stop after each build for approval; review
+from .github/exercise-outline.md. Ask before creation or push in Bootstrap.
+Stop after each build for approval; review
 without edits; request separate approval for fixes and any publication. Do not
-expand the scope or publish without explicit authorization.<!-- /prompt --></code></pre>
+run live tests, clean up, expand scope or publish without separate consent.<!-- /prompt --></code></pre>
         </div>
       </div>
     </section>
@@ -600,13 +653,13 @@ expand the scope or publish without explicit authorization.<!-- /prompt --></cod
       <div class="wrap handoff-grid">
         <div>
           <h2 id="handoff-title">The hand-off script</h2>
-          <p class="section-lede">Moves the approved outline from a quick chat into a real repository.</p>
+          <p class="section-lede">Stage Tailspin locally. Both command forms make a local commit without creating a GitHub repository or pushing.</p>
           <ol class="numbered">
-            <li>Creates <code>&lt;owner&gt;/&lt;name&gt;</code> as a <strong>private</strong> repository with <code>gh</code> and clones it under <code>parent-dir</code> (default <code>~/src/workshop-demo</code>).</li>
+            <li>Creates a fresh folder named after your exercise under <code>parent-dir</code> (default <code>~/src/workshop-demo</code>). The owner is a suggestion for Bootstrap.</li>
             <li>Imports a shallow copy of Tailspin Toys as one MIT-licensed starter commit, leaving out its upstream issue seeding, maintainer triage workflow, and CODEOWNERS.</li>
-            <li>Pushes <code>main</code>.</li>
+            <li>Prints the folder to open on <code>main</code> for Prompt 2. The outline still needs to be pasted.</li>
           </ol>
-          <p><code>--dry-run</code> builds the same commit locally without creating or pushing anything on GitHub. It still clones Tailspin, so it needs a network connection. The script requires an authenticated <code>gh</code>, <code>git</code>, and <code>rsync</code>.</p>
+          <p>Use Bash, Git with a commit identity, <code>rsync</code> and network access to download Tailspin. <code>--dry-run</code> is a compatibility alias. Use a fresh folder each time.</p>
         </div>
         <div class="download-card card">
           <h3>Download</h3>
@@ -641,7 +694,7 @@ expand the scope or publish without explicit authorization.<!-- /prompt --></cod
         <h2 id="resources-title">Your next exercise starts here</h2>
         <p class="section-lede">Bring an idea. Build a hands-on experience.</p>
         <ul class="grid grid-3 links">
-          <li class="card"><h3><a href="https://gh.io/gh-skills-builder">gh-skills-builder</a></h3><p>The plugin: one orchestrator agent and five Agent Skills, available in Awesome Copilot.</p></li>
+          <li class="card"><h3><a href="https://gh.io/gh-skills-builder">gh-skills-builder</a></h3><p>Find the plugin in Awesome Copilot, or read the <a href="https://github.com/arilivigni/gh-skills-builder#readme">plugin README</a> for the full workflow.</p></li>
           <li class="card"><h3><a href="https://github.com/github/awesome-copilot">Awesome Copilot</a></h3><p>The marketplace for community Copilot plugins, agents, skills, and instructions.</p></li>
           <li class="card"><h3><a href="https://github.com/github-samples/tailspin-toys">Tailspin Toys</a></h3><p>The MIT-licensed sample app the exercise is built on. <code>handoff.sh</code> fetches it with its license.</p></li>
           <li class="card"><h3><a href="https://github-samples.github.io/copilot-workshops/real-world-development/app/">Dev Days Copilot app lab</a></h3><p>The workshop that inspired this smaller scenario.</p></li>
