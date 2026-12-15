@@ -24,6 +24,10 @@ LEGACY = re.compile(
     )
 )
 
+# Placeholder title from the 2026 GitHub presentation template. Built from parts so this file
+# does not match its own scan.
+TEMPLATE_INSTRUCTIONS = re.compile("presentation template " + "instructions", re.IGNORECASE)
+
 
 def text_files():
     for path in ROOT.rglob("*"):
@@ -50,6 +54,20 @@ class LegacyNameTests(unittest.TestCase):
 
     def test_no_pre_3_0_skill_names_in_decks(self):
         hits = [f"{name}: {match.group(0)}" for name, xml in pptx_xml() for match in LEGACY.finditer(xml)]
+        self.assertEqual(hits, [])
+
+
+class DeckMetadataTests(unittest.TestCase):
+    def test_decks_carry_no_co_authoring_change_logs(self):
+        # Office writes the editing account (e-mail and directory id) into these parts.
+        hits = []
+        for path in ROOT.glob("*.pptx"):
+            with zipfile.ZipFile(path) as archive:
+                hits += [f"{path.name}: {name}" for name in archive.namelist() if name.startswith("ppt/changesInfos/")]
+        self.assertEqual(hits, [], "remove ppt/changesInfos/ from the deck; see build/README.md")
+
+    def test_no_template_instruction_text_in_decks(self):
+        hits = [name for name, xml in pptx_xml() if TEMPLATE_INSTRUCTIONS.search(xml)]
         self.assertEqual(hits, [])
 
 

@@ -5,6 +5,8 @@ Speaker notes are maintained in [`../run-of-show.md`](../run-of-show.md), not in
 > [!WARNING]
 > The committed decks include hand edits made after the last build: slide 1 is the title slide from the 2026 GitHub presentation template, and the original title slide is now slide 15, hidden. `build-workshop-v2.py` does not reproduce those edits, so rerunning it overwrites them. After a rebuild, reapply them in PowerPoint, then run `sync-notes.py`.
 
+A deck edited in PowerPoint for the web or co-authored carries `ppt/changesInfos/`, which records the editing account. Remove that part, its entry in `[Content_Types].xml` and its relationship in `ppt/_rels/presentation.xml.rels` before committing. `test_public_content.py` fails while it is present.
+
 ## Speaker notes
 
 Each slide's notes are a blockquote in `run-of-show.md` between `<!-- speaker-notes slide=N -->` and `<!-- /speaker-notes -->`. A slide can have more than one block (slide 9 has two); they are joined in order. Every slide, including hidden slide 15, needs at least one block.
