@@ -162,15 +162,15 @@ The header has a **System / Light / Dark** switch. **System** follows the visito
 
 ### Two-minute workshop trailer
 
-The trailer below the website hero shows the previous edition. Follow the v3.1.1 prompts above for current behavior. The player uses locally generated Australian English AI narration and credited instrumental music. Playback is user-initiated, with English captions and an expandable transcript.
+The v3.1.1 trailer follows the Tailspin Toys exercise from local setup to release readiness. It shows why creating a repository, pushing the first revision and publishing each need separate approval. The website player starts on demand and includes Australian English AI narration, background music, English captions and an expandable transcript.
 
 - [Watch the standalone MP4](site/assets/video/gh-skills-builder-workshop-trailer.mp4).
 - Download [SRT captions](site/assets/video/gh-skills-builder-workshop-trailer.srt), [WebVTT captions](site/assets/video/gh-skills-builder-workshop-trailer.vtt), or the [transcript](site/assets/video/gh-skills-builder-workshop-trailer-transcript.txt).
-- Read the [voice and music credits](site/assets/video/credits.txt).
+- Read the [narration and visual credits](site/assets/video/credits.txt).
 
-The embedded player, Open video link and Download MP4 link share one same-origin file. These assets deploy with `site/` after the PR is merged and the Pages workflow succeeds; a branch preview is not a live publication. For standalone playback with captions, download the MP4 and matching SRT together.
+The embedded player, Open video link and Download MP4 link share one same-origin file. The website uses WebVTT to keep captions clear of the install command and approval prompts. For standalone playback, download the MP4 and matching SRT together. These assets deploy with `site/` after the PR is merged and the Pages workflow succeeds; a branch preview is not a live publication.
 
-To replace the trailer, update the MP4, poster, captions, transcript, credits and `media-info.json` together under `site/assets/video/`, plus the inline transcript in `site/index.html`. Keep the video at 1920 × 1080, 30 fps, 120 seconds, H.264/AAC with fast start, and at most 40 MiB. Regenerate the media checksum/metadata from the actual output, not estimates. Keep model weights, source recordings and render intermediates out of this repository. Run the public-content and prompt-sync tests before publishing.
+To replace the trailer, update the MP4, poster, captions, transcript, credits and `media-info.json` together under `site/assets/video/`, plus the inline transcript in `site/index.html`. Keep the video at 1920 × 1080, 30 fps, 120 seconds, H.264/AAC with fast start, and at most 40 MiB. Regenerate the media checksum/metadata from the actual output, not estimates. Keep model weights, source recordings, standalone music, license certificates and render intermediates out of this repository. Run the public-content and prompt-sync tests before publishing.
 
 ## Rebuilding the decks
 
